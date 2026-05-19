@@ -1,0 +1,27 @@
+{
+  "id": "class-abstract-interface",
+  "title": "抽象类 - 纯虚函数接口",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["abstract-class", "pure-virtual", "interface", "multiple-inheritance"],
+  "manual_anchor": "classes#abstract",
+  "description_md": "使用**纯虚函数**定义抽象接口，并实现多个具体类。\n\n## 任务\n1. 定义抽象接口 `IPrintable`，包含纯虚函数 `virtual void print() const = 0`\n2. 定义抽象接口 `ISerializable`，包含纯虚函数 `virtual std::string serialize() const = 0`\n3. `Report` 类同时继承两个接口并实现它们\n\n## 纯虚函数要点\n- `virtual ReturnType func() = 0;` 声明纯虚函数\n- 包含纯虚函数的类是**抽象类**，不能实例化\n- C++ 支持**多继承**，一个类可以实现多个接口\n\n## 输入格式\n```\n<title>\n<content>\n```\n\n## 输出格式\n```\nSerialized: {\"title\":\"<title>\",\"content\":\"<content>\"}\nPrint: [Report] <title> - <content>\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n\n// TODO: 定义 IPrintable 接口（纯虚函数 print）\nclass IPrintable {\npublic:\n    virtual void print() const = 0;\n    virtual ~IPrintable() {}\n};\n\n// TODO: 定义 ISerializable 接口（纯虚函数 serialize）\nclass ISerializable {\npublic:\n    virtual std::string serialize() const = 0;\n    virtual ~ISerializable() {}\n};\n\n// TODO: 实现 Report 类，继承 IPrintable 和 ISerializable\nclass Report : public IPrintable, public ISerializable {\nprivate:\n    std::string title;\n    std::string content;\npublic:\n    Report(const std::string& t, const std::string& c)\n        : title(t), content(c) {}\n\n    void print() const override {\n        std::cout << \"[Report] \" << title << \" - \" << content;\n    }\n\n    std::string serialize() const override {\n        return \"{\\\"title\\\":\\\"\" + title + \"\\\",\\\"content\\\":\\\"\" + content + \"\\\"}\";\n    }\n};\n\nint main() {\n    std::string title, content;\n    std::getline(std::cin, title);\n    std::getline(std::cin, content);\n\n    Report report(title, content);\n\n    std::cout << \"Serialized: \" << report.serialize() << std::endl;\n    std::cout << \"Print: \";\n    report.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n\nclass IPrintable {\npublic:\n    virtual void print() const = 0;\n    virtual ~IPrintable() {}\n};\n\nclass ISerializable {\npublic:\n    virtual std::string serialize() const = 0;\n    virtual ~ISerializable() {}\n};\n\nclass Report : public IPrintable, public ISerializable {\nprivate:\n    std::string title;\n    std::string content;\npublic:\n    Report(const std::string& t, const std::string& c)\n        : title(t), content(c) {}\n\n    void print() const override {\n        std::cout << \"[Report] \" << title << \" - \" << content;\n    }\n\n    std::string serialize() const override {\n        return \"{\\\"title\\\":\\\"\" + title + \"\\\",\\\"content\\\":\\\"\" + content + \"\\\"}\";\n    }\n};\n\nint main() {\n    std::string title, content;\n    std::getline(std::cin, title);\n    std::getline(std::cin, content);\n\n    Report report(title, content);\n\n    std::cout << \"Serialized: \" << report.serialize() << std::endl;\n    std::cout << \"Print: \";\n    report.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "纯虚函数语法：virtual void func() const = 0; 末尾的 = 0 表示该函数没有实现，必须在派生类中重写。",
+    "多继承语法：class Report : public IPrintable, public ISerializable { ... }，用逗号分隔多个基类。",
+    "每个接口都要有虚析构函数 virtual ~Interface() {}，确保通过基类指针安全 delete 派生对象。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "月报\n本月销售额增长20%\n",
+      "stdout": "Serialized: {\"title\":\"月报\",\"content\":\"本月销售额增长20%\"}\nPrint: [Report] 月报 - 本月销售额增长20%\n"
+    },
+    {
+      "stdin": "周报\n完成代码审查\n",
+      "stdout": "Serialized: {\"title\":\"周报\",\"content\":\"完成代码审查\"}\nPrint: [Report] 周报 - 完成代码审查\n"
+    }
+  ],
+  "expected_lines_range": [18, 50]
+}

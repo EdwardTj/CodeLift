@@ -1,0 +1,27 @@
+{
+  "id": "class-copy-move-impl",
+  "title": "实现拷贝构造与移动构造 - 理解深拷贝",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["copy-constructor", "move-constructor", "deep-copy", "cpp11"],
+  "manual_anchor": "classes#copy-move",
+  "description_md": "实现一个管理动态数组的 `Buffer` 类，理解**深拷贝**与**移动语义**的区别。\n\n## 任务\n1. 补全**拷贝构造函数** `Buffer(const Buffer& other)`：执行深拷贝，分配新内存并复制数据\n2. 补全**移动构造函数** `Buffer(Buffer&& other) noexcept`：转移所有权，将 other 置空\n\n## 输入格式\n```\nN\na1 a2 ... aN\n```\n\n## 输出格式\n```\n原始: [a1, a2, ..., aN]\n拷贝: [a1, a2, ..., aN]\n移动后原始size=0\n移动: [a1, a2, ..., aN]\n```",
+  "starter_code": "#include <iostream>\n\nclass Buffer {\nprivate:\n    int* data;\n    size_t size;\n\npublic:\n    Buffer(size_t n) : size(n) {\n        data = new int[n]();\n    }\n\n    // 拷贝构造函数 — TODO: 执行深拷贝\n    Buffer(const Buffer& other) : size(other.size) {\n        // TODO: 分配新内存，用循环复制 other.data 的内容\n        data = new int[size];\n        for (size_t i = 0; i < size; ++i) {\n            data[i] = other.data[i];\n        }\n    }\n\n    // 移动构造函数 — TODO: 转移所有权\n    Buffer(Buffer&& other) noexcept : size(other.size), data(other.data) {\n        // TODO: 将 other 置空，防止析构时 double-free\n        other.data = nullptr;\n        other.size = 0;\n    }\n\n    ~Buffer() {\n        delete[] data;\n    }\n\n    void set(size_t i, int val) {\n        if (i < size) data[i] = val;\n    }\n\n    void print() const {\n        std::cout << \"[\";\n        for (size_t i = 0; i < size; ++i) {\n            if (i > 0) std::cout << \", \";\n            std::cout << data[i];\n        }\n        std::cout << \"]\";\n    }\n\n    size_t getSize() const { return size; }\n};\n\nint main() {\n    size_t N;\n    std::cin >> N;\n\n    Buffer buf(N);\n    for (size_t i = 0; i < N; ++i) {\n        int val;\n        std::cin >> val;\n        buf.set(i, val);\n    }\n\n    std::cout << \"原始: \";\n    buf.print();\n    std::cout << std::endl;\n\n    Buffer copy(buf);\n    std::cout << \"拷贝: \";\n    copy.print();\n    std::cout << std::endl;\n\n    Buffer moved(std::move(buf));\n    std::cout << \"移动后原始size=\" << buf.getSize() << std::endl;\n    std::cout << \"移动: \";\n    moved.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nclass Buffer {\nprivate:\n    int* data;\n    size_t size;\n\npublic:\n    Buffer(size_t n) : size(n) {\n        data = new int[n]();\n    }\n\n    // 拷贝构造函数 — 深拷贝\n    Buffer(const Buffer& other) : size(other.size) {\n        data = new int[size];\n        for (size_t i = 0; i < size; ++i) {\n            data[i] = other.data[i];\n        }\n    }\n\n    // 移动构造函数 — 转移所有权\n    Buffer(Buffer&& other) noexcept : size(other.size), data(other.data) {\n        other.data = nullptr;\n        other.size = 0;\n    }\n\n    ~Buffer() {\n        delete[] data;\n    }\n\n    void set(size_t i, int val) {\n        if (i < size) data[i] = val;\n    }\n\n    void print() const {\n        std::cout << \"[\";\n        for (size_t i = 0; i < size; ++i) {\n            if (i > 0) std::cout << \", \";\n            std::cout << data[i];\n        }\n        std::cout << \"]\";\n    }\n\n    size_t getSize() const { return size; }\n};\n\nint main() {\n    size_t N;\n    std::cin >> N;\n\n    Buffer buf(N);\n    for (size_t i = 0; i < N; ++i) {\n        int val;\n        std::cin >> val;\n        buf.set(i, val);\n    }\n\n    std::cout << \"原始: \";\n    buf.print();\n    std::cout << std::endl;\n\n    Buffer copy(buf);\n    std::cout << \"拷贝: \";\n    copy.print();\n    std::cout << std::endl;\n\n    Buffer moved(std::move(buf));\n    std::cout << \"移动后原始size=\" << buf.getSize() << std::endl;\n    std::cout << \"移动: \";\n    moved.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "深拷贝：分配 new int[size] 新内存，然后用 for 循环逐个复制 other.data[i]。",
+    "移动构造：直接接管 other 的 data 和 size，然后把 other.data 置为 nullptr、other.size 置为 0。",
+    "注意移动构造函数要标记 noexcept，析构函数中 delete[] nullptr 是安全的（空操作）。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "3\n10 20 30\n",
+      "stdout": "原始: [10, 20, 30]\n拷贝: [10, 20, 30]\n移动后原始size=0\n移动: [10, 20, 30]\n"
+    },
+    {
+      "stdin": "5\n1 2 3 4 5\n",
+      "stdout": "原始: [1, 2, 3, 4, 5]\n拷贝: [1, 2, 3, 4, 5]\n移动后原始size=0\n移动: [1, 2, 3, 4, 5]\n"
+    }
+  ],
+  "expected_lines_range": [20, 60]
+}

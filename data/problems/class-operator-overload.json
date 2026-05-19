@@ -1,0 +1,27 @@
+{
+  "id": "class-operator-overload",
+  "title": "运算符重载 - 实现复数类",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["operator-overloading", "complex-number", "friend-function"],
+  "manual_anchor": "classes#operator",
+  "description_md": "实现一个 `Complex` 复数类，重载 `+`、`-` 运算符和 `<<` 输出运算符。\n\n## 任务\n1. 补全 `operator+`：返回两个复数的和 `(a.r+b.r, a.i+b.i)`\n2. 补全 `operator-`：返回两个复数的差 `(a.r-b.r, a.i-b.i)`\n3. 补全 `operator<<`：以 `(实部,虚部)` 格式输出复数\n\n## 运算符重载要点\n- 二元算术运算符通常实现为**非成员函数**（或 `friend`），以支持隐式类型转换\n- `operator<<` 必须是非成员函数（左操作数是 `std::ostream`）\n\n## 输入格式\n```\nr1 i1\nr2 i2\n```\n\n## 输出格式\n```\nc1 + c2 = (r1+r2, i1+i2)\nc1 - c2 = (r1-r2, i1-i2)\n```",
+  "starter_code": "#include <iostream>\n\nclass Complex {\nprivate:\n    double real, imag;\n\npublic:\n    Complex(double r = 0, double i = 0) : real(r), imag(i) {}\n\n    double getReal() const { return real; }\n    double getImag() const { return imag; }\n};\n\n// TODO: 补全 operator+\nComplex operator+(const Complex& a, const Complex& b) {\n    return Complex(a.getReal() + b.getReal(), a.getImag() + b.getImag());\n}\n\n// TODO: 补全 operator-\nComplex operator-(const Complex& a, const Complex& b) {\n    return Complex(a.getReal() - b.getReal(), a.getImag() - b.getImag());\n}\n\n// TODO: 补全 operator<< 输出格式 \"(实部,虚部)\"\nstd::ostream& operator<<(std::ostream& os, const Complex& c) {\n    os << \"(\" << c.getReal() << \",\" << c.getImag() << \")\";\n    return os;\n}\n\nint main() {\n    double r1, i1, r2, i2;\n    std::cin >> r1 >> i1 >> r2 >> i2;\n\n    Complex c1(r1, i1);\n    Complex c2(r2, i2);\n\n    std::cout << \"c1 + c2 = \" << (c1 + c2) << std::endl;\n    std::cout << \"c1 - c2 = \" << (c1 - c2) << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nclass Complex {\nprivate:\n    double real, imag;\n\npublic:\n    Complex(double r = 0, double i = 0) : real(r), imag(i) {}\n\n    double getReal() const { return real; }\n    double getImag() const { return imag; }\n};\n\nComplex operator+(const Complex& a, const Complex& b) {\n    return Complex(a.getReal() + b.getReal(), a.getImag() + b.getImag());\n}\n\nComplex operator-(const Complex& a, const Complex& b) {\n    return Complex(a.getReal() - b.getReal(), a.getImag() - b.getImag());\n}\n\nstd::ostream& operator<<(std::ostream& os, const Complex& c) {\n    os << \"(\" << c.getReal() << \",\" << c.getImag() << \")\";\n    return os;\n}\n\nint main() {\n    double r1, i1, r2, i2;\n    std::cin >> r1 >> i1 >> r2 >> i2;\n\n    Complex c1(r1, i1);\n    Complex c2(r2, i2);\n\n    std::cout << \"c1 + c2 = \" << (c1 + c2) << std::endl;\n    std::cout << \"c1 - c2 = \" << (c1 - c2) << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "operator+ 实现：返回 Complex(a.real + b.real, a.imag + b.imag)，使用 getter 访问私有成员。",
+    "operator<< 实现：os << '(' << c.getReal() << ',' << c.getImag() << ')'; 然后 return os 支持链式输出。",
+    "如果不想写 getter，可以把这些重载函数声明为 Complex 的 friend，直接访问 private 成员。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "3.5 2.1\n1.5 1.9\n",
+      "stdout": "c1 + c2 = (5,4)\nc1 - c2 = (2,0.2)\n"
+    },
+    {
+      "stdin": "10 5\n3 2\n",
+      "stdout": "c1 + c2 = (13,7)\nc1 - c2 = (7,3)\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

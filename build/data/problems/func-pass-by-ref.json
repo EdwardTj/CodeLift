@@ -1,0 +1,31 @@
+{
+  "id": "func-pass-by-ref",
+  "title": "值传递 vs 引用传递 vs const 引用传递",
+  "topic": "函数",
+  "difficulty": "easy",
+  "tags": ["pass-by-value", "pass-by-ref", "const-ref", "function", "cpp11"],
+  "manual_anchor": "functions#param-passing",
+  "description_md": "通过三种不同传递方式实现 `increment` 函数，对比**值传递**、**引用传递**和 **const 引用传递**的差异。\n\n请实现三个函数：\n\n1. `int incrementByValue(int x)` — 将 x 加 1 后返回，原值不变。\n2. `void incrementByRef(int& x)` — 将 x 加 1，直接修改原变量。\n3. `int incrementConstRef(const int& x)` — 接收 const 引用，返回 x + 1，不修改原变量（编译期保证安全）。\n\n在 `main` 中，从标准输入读入一个整数 `n`，依次用三种方式操作并输出结果：\n- 先输出 `incrementByValue(n)` 的返回值\n- 再输出调用 `incrementByValue` 后 `n` 的值（应不变）\n- 调用 `incrementByRef(n)`，再输出 `n`（应变大 1）\n- 输出 `incrementConstRef(n)` 的返回值\n- 最后输出 n（应保持不变）\n\n## 输入示例\n```\n5\n```\n\n## 预期输出\n```\n6\n5\n6\n7\n6\n```",
+  "starter_code": "#include <iostream>\n\n// TODO: 实现 incrementByValue(int x) — 返回值+1，不修改原变量\n\n// TODO: 实现 incrementByRef(int& x) — 直接修改原变量\n\n// TODO: 实现 incrementConstRef(const int& x) — 返回 x+1，不修改原变量\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // 输出 incrementByValue(n) 的返回值\n    std::cout << incrementByValue(n) << std::endl;\n    // n 应该不变\n    std::cout << n << std::endl;\n\n    // 引用传递后 n 被修改\n    incrementByRef(n);\n    std::cout << n << std::endl;\n\n    // const 引用传递\n    std::cout << incrementConstRef(n) << std::endl;\n    // n 应该不变\n    std::cout << n << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint incrementByValue(int x) {\n    return x + 1;\n}\n\nvoid incrementByRef(int& x) {\n    x += 1;\n}\n\nint incrementConstRef(const int& x) {\n    return x + 1;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // 输出 incrementByValue(n) 的返回值\n    std::cout << incrementByValue(n) << std::endl;\n    // n 应该不变\n    std::cout << n << std::endl;\n\n    // 引用传递后 n 被修改\n    incrementByRef(n);\n    std::cout << n << std::endl;\n\n    // const 引用传递\n    std::cout << incrementConstRef(n) << std::endl;\n    // n 应该不变\n    std::cout << n << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "值传递：形参是实参的副本，函数内修改不影响外部。适用于小型基本类型。",
+    "引用传递：形参与实参绑定到同一对象，函数内修改会影响外部。适用于需要修改原值的场景。",
+    "const 引用传递：不能通过形参修改原值（编译期保护），同时避免了拷贝开销。适用于只读的大型对象。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\n",
+      "stdout": "6\n5\n6\n7\n6\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "1\n0\n1\n2\n1\n"
+    },
+    {
+      "stdin": "-3\n",
+      "stdout": "-2\n-3\n-2\n-1\n-2\n"
+    }
+  ],
+  "expected_lines_range": [15, 35]
+}

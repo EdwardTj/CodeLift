@@ -1,0 +1,27 @@
+{
+  "id": "basic-type-sizeof",
+  "title": "输出基本类型的 sizeof 大小",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["sizeof", "builtin-types", "cpp11"],
+  "manual_anchor": "basics#builtin-types",
+  "description_md": "使用 `sizeof` 操作符，输出 C++ 中常见基本类型在**当前平台**上占用的字节数。\n\n需要输出的类型（每行一个，格式 `类型名: X bytes`）：\n\n1. `int`\n2. `short`\n3. `long`\n4. `long long`\n5. `float`\n6. `double`\n7. `long double`\n8. `char`\n9. `wchar_t`\n10. `bool`\n\n提示：`sizeof(type)` 或 `sizeof(variable)` 都可以。\n\n## 预期输出（64位平台参考）\n```\nint: 4 bytes\nshort: 2 bytes\nlong: 8 bytes\nlong long: 8 bytes\nfloat: 4 bytes\ndouble: 8 bytes\nlong double: 16 bytes\nchar: 1 bytes\nwchar_t: 2 bytes\nbool: 1 bytes\n```\n\n注意：不同平台上 `long` 和 `long double` 的大小可能不同，本题以你的实际运行结果为准。",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // TODO: 使用 sizeof 输出每种类型的大小\n    // 格式：类型名: X bytes\n    // 示例：std::cout << \"int: \" << sizeof(int) << \" bytes\" << std::endl;\n\n    std::cout << \"int: \" << sizeof(int) << \" bytes\" << std::endl;\n    // TODO: 继续补全其余类型\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    std::cout << \"int: \" << sizeof(int) << \" bytes\" << std::endl;\n    std::cout << \"short: \" << sizeof(short) << \" bytes\" << std::endl;\n    std::cout << \"long: \" << sizeof(long) << \" bytes\" << std::endl;\n    std::cout << \"long long: \" << sizeof(long long) << \" bytes\" << std::endl;\n    std::cout << \"float: \" << sizeof(float) << \" bytes\" << std::endl;\n    std::cout << \"double: \" << sizeof(double) << \" bytes\" << std::endl;\n    std::cout << \"long double: \" << sizeof(long double) << \" bytes\" << std::endl;\n    std::cout << \"char: \" << sizeof(char) << \" bytes\" << std::endl;\n    std::cout << \"wchar_t: \" << sizeof(wchar_t) << \" bytes\" << std::endl;\n    std::cout << \"bool: \" << sizeof(bool) << \" bytes\" << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "sizeof 是一个编译期操作符，返回类型或变量所占的字节数，格式为 sizeof(类型) 或 sizeof 变量名。",
+    "每种类型的输出格式为 `类型名: X bytes`，注意 int 和 long 在 32 位/64 位平台上大小可能不同。",
+    "wchar_t 的大小在 Windows 上是 2 字节，Linux 上是 4 字节；需要输出实际值而非硬编码。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "int: 4 bytes\nshort: 2 bytes\nlong: 8 bytes\nlong long: 8 bytes\nfloat: 4 bytes\ndouble: 8 bytes\nlong double: 16 bytes\nchar: 1 bytes\nwchar_t: 2 bytes\nbool: 1 bytes\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "int: 4 bytes\nshort: 2 bytes\nlong: 8 bytes\nlong long: 8 bytes\nfloat: 4 bytes\ndouble: 8 bytes\nlong double: 16 bytes\nchar: 1 bytes\nwchar_t: 2 bytes\nbool: 1 bytes\n"
+    }
+  ],
+  "expected_lines_range": [10, 25]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "basic-const-usage",
+  "title": "const 修饰变量、指针与引用",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["const", "pointer", "reference", "cpp11"],
+  "manual_anchor": "basics#const",
+  "description_md": "练习 `const` 关键字在 C++ 中的三种常见用法：修饰变量、修饰指针、修饰引用。\n\n请完成以下任务：\n\n1. 声明一个 `const int MAX = 100;`，输出 `MAX`。\n2. 声明 `int value = 50;` 和 `const int* ptr = &value;`（指向常量的指针），尝试通过指针修改值（注释说明为什么不能），但可以直接修改 `value`，然后输出 `*ptr` 看是否变化。\n3. 声明 `int* const cptr = &value;`（常量指针），通过 `*cptr = 200` 修改值，输出 `value`。\n4. 声明 `const int& ref = value;`（常量引用），输出 `ref`。\n\n## 预期输出\n```\n100\n60\n200\n200\n```\n\n说明：\n- `MAX` 是常量，直接输出。\n- `ptr` 是指向常量的指针，不能写 `*ptr = ...`，但原变量可以改。\n- `cptr` 是常量指针（指针本身不可变），但可以修改它指向的值。\n- `ref` 是常量引用，不可通过它修改原变量。",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 1. const 变量\n    const int MAX = 100;\n    // TODO: 输出 MAX\n\n    // 2. 指向常量的指针 (pointer to const)\n    int value = 50;\n    const int* ptr = &value;\n    // 不能: *ptr = 60;  因为 ptr 指向的是 const int\n    value = 60;          // 但可以直接修改原变量\n    // TODO: 输出 *ptr\n\n    // 3. 常量指针 (const pointer)\n    int* const cptr = &value;\n    *cptr = 200;         // 可以通过常量指针修改值\n    // TODO: 输出 value\n\n    // 4. 常量引用 (const reference)\n    const int& ref = value;\n    // TODO: 输出 ref\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 1. const 变量\n    const int MAX = 100;\n    std::cout << MAX << std::endl;\n\n    // 2. 指向常量的指针 (pointer to const)\n    int value = 50;\n    const int* ptr = &value;\n    // 不能: *ptr = 60;  因为 ptr 指向的是 const int\n    value = 60;          // 但可以直接修改原变量\n    std::cout << *ptr << std::endl;\n\n    // 3. 常量指针 (const pointer)\n    int* const cptr = &value;\n    *cptr = 200;         // 可以通过常量指针修改值\n    std::cout << value << std::endl;\n\n    // 4. 常量引用 (const reference)\n    const int& ref = value;\n    std::cout << ref << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "const 在 * 左边（const int*）：指向的数据不可修改，称为「指向常量的指针」。",
+    "const 在 * 右边（int* const）：指针本身不可修改，但指向的数据可以修改，称为「常量指针」。",
+    "const int& 是常量引用，不能通过引用修改原变量，但可以读取。直接输出即可。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "100\n60\n200\n200\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "100\n60\n200\n200\n"
+    }
+  ],
+  "expected_lines_range": [15, 30]
+}

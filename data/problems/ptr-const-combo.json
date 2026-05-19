@@ -1,0 +1,31 @@
+{
+  "id": "ptr-const-combo",
+  "title": "const与指针的四种组合",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["const", "pointer", "type-qualifier"],
+  "manual_anchor": "references#const-pointer",
+  "description_md": "const 与指针组合时，有四种不同的语义。请根据注释要求，为每个函数补全正确的 const 指针参数类型。\n\n## 四种组合速查\n| 声明 | 可修改指向的值? | 可修改指针指向? |\n|------|:---:|:---:|\n| `int*` | Yes | Yes |\n| `const int*` | No | Yes |\n| `int* const` | Yes | No |\n| `const int* const` | No | No |\n\n## 任务\n阅读下面四个函数上方的注释，判断应该使用哪种 const 组合，修改参数类型声明。\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\na=<n> b=<n*3> c=<n> d=<n+7>\n```",
+  "starter_code": "#include <iostream>\n\n// 1. 只读访问：不能修改指向的值，但可以修改指针本身\n// TODO: 将 int* 改为正确的 const 指针类型\nvoid showReadOnly(int* p) {\n    std::cout << *p;\n}\n\n// 2. 固定指向：可以修改指向的值，但不能修改指针本身\n// TODO: 将 int* 改为正确的 const 指针类型\nvoid setAndShow(int* p, int val) {\n    *p = val;\n    std::cout << *p;\n}\n\n// 3. 完全锁定：既不能修改值，也不能修改指针\n// TODO: 将 int* 改为正确的 const 指针类型\nvoid peekLocked(int* p) {\n    std::cout << *p;\n}\n\n// 4. 自由读写：都能修改（保持 int* 即可）\n// 此函数不需要修改\nvoid mutate(int* p, int val) {\n    *p = val;\n    std::cout << *p;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int a = n, b = n, c = n, d = n;\n\n    std::cout << \"a=\";\n    showReadOnly(&a);\n    std::cout << \" \";\n\n    std::cout << \"b=\";\n    setAndShow(&b, n * 3);\n    std::cout << \" \";\n\n    std::cout << \"c=\";\n    peekLocked(&c);\n    std::cout << \" \";\n\n    std::cout << \"d=\";\n    mutate(&d, n + 7);\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\n// 1. 只读访问：不能修改指向的值，但可以修改指针本身\nvoid showReadOnly(const int* p) {\n    std::cout << *p;\n}\n\n// 2. 固定指向：可以修改指向的值，但不能修改指针本身\nvoid setAndShow(int* const p, int val) {\n    *p = val;\n    std::cout << *p;\n}\n\n// 3. 完全锁定：既不能修改值，也不能修改指针\nvoid peekLocked(const int* const p) {\n    std::cout << *p;\n}\n\n// 4. 自由读写：都能修改（保持 int* 即可）\nvoid mutate(int* p, int val) {\n    *p = val;\n    std::cout << *p;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int a = n, b = n, c = n, d = n;\n\n    std::cout << \"a=\";\n    showReadOnly(&a);\n    std::cout << \" \";\n\n    std::cout << \"b=\";\n    setAndShow(&b, n * 3);\n    std::cout << \" \";\n\n    std::cout << \"c=\";\n    peekLocked(&c);\n    std::cout << \" \";\n\n    std::cout << \"d=\";\n    mutate(&d, n + 7);\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "const 在 * 左边（const int*）表示指向的值不可修改；const 在 * 右边（int* const）表示指针本身不可修改。",
+    "showReadOnly 要求「不能修改指向的值」→ 用 const int*；setAndShow 要求「不能修改指针本身」→ 用 int* const。",
+    "peekLocked 要求「两者都不能改」→ 用 const int* const；mutate 自由读写 → 保持 int*。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\n",
+      "stdout": "a=5 b=15 c=5 d=12\n"
+    },
+    {
+      "stdin": "10\n",
+      "stdout": "a=10 b=30 c=10 d=17\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "a=0 b=0 c=0 d=7\n"
+    }
+  ],
+  "expected_lines_range": [18, 40]
+}

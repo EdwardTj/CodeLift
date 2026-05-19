@@ -1,0 +1,31 @@
+{
+  "id": "basic-integer-unsigned",
+  "title": "signed/unsigned 整数运算陷阱",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["signed", "unsigned", "integer", "overflow", "cpp11"],
+  "manual_anchor": "basics#integer",
+  "description_md": "练习 signed 和 unsigned 整数之间的运算，理解隐式类型转换带来的陷阱。\n\n请从标准输入读取三个操作：\n- 第一行：两个整数 `a b`，计算 `a + b` 并输出。\n- 第二行：一个 `unsigned int u` 和一个 `int s`，比较 `u` 和 `s` 的大小关系，输出比较结果（用 `>`、`<`、`==` 表示）。\n- 第三行：一个 `unsigned int n`，输出 `n - 1` 和 `n - 2` 的值（观察当 n=0 时发生什么）。\n\n## 输入示例\n```\n10 20\n5 -1\n3\n```\n\n## 预期输出\n```\n30\n5>4294967295 is true\n2\n1\n```\n\n说明：\n- 第三行 `5 -1`：有符号 -1 转为无符号后变成很大的数（4294967295），所以 `5 > 4294967295` 为 false（输出 0），应该是 `5<4294967295 is true`（输出 1）。\n- 当 n=3 时 `n-1=2, n-2=1`；当 n=0 时 `0-1` 会回绕到最大值。",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 1. 基本有符号加法\n    int a, b;\n    std::cin >> a >> b;\n    // TODO: 输出 a + b\n\n    // 2. signed/unsigned 比较陷阱\n    unsigned int u;\n    int s;\n    std::cin >> u >> s;\n    // TODO: 比较 u 和 s，输出结果\n    // 提示：当 s 为负数时，会被隐式转换为 unsigned int\n\n    // 3. unsigned 回绕\n    unsigned int n;\n    std::cin >> n;\n    // TODO: 输出 n - 1 和 n - 2\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 1. 基本有符号加法\n    int a, b;\n    std::cin >> a >> b;\n    std::cout << a + b << std::endl;\n\n    // 2. signed/unsigned 比较陷阱\n    unsigned int u;\n    int s;\n    std::cin >> u >> s;\n    if (u > static_cast<unsigned int>(s)) {\n        std::cout << u << \">\" << static_cast<unsigned int>(s) << \" is true\" << std::endl;\n    } else if (u < static_cast<unsigned int>(s)) {\n        std::cout << u << \"<\" << static_cast<unsigned int>(s) << \" is true\" << std::endl;\n    } else {\n        std::cout << u << \"==\" << static_cast<unsigned int>(s) << \" is true\" << std::endl;\n    }\n\n    // 3. unsigned 回绕\n    unsigned int n;\n    std::cin >> n;\n    std::cout << n - 1 << std::endl;\n    std::cout << n - 2 << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "当 signed 和 unsigned 混合运算/比较时，signed 会隐式转换为 unsigned，负数会变成一个很大的正数（回绕）。",
+    "unsigned 整数的减法不会产生负数，而是回绕（wrap-around）到最大值：0 - 1 = UINT_MAX（4294967295）。",
+    "要避免 signed/unsigned 混用，可以使用 static_cast 显式转换，或在编译时开启 -Wsign-compare 警告。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "10 20\n5 -1\n3\n",
+      "stdout": "30\n5<4294967295 is true\n2\n1\n"
+    },
+    {
+      "stdin": "100 200\n0 5\n1\n",
+      "stdout": "300\n0<5 is true\n0\n4294967295\n"
+    },
+    {
+      "stdin": "-5 15\n10 10\n0\n",
+      "stdout": "10\n10==10 is true\n4294967295\n4294967294\n"
+    }
+  ],
+  "expected_lines_range": [15, 30]
+}

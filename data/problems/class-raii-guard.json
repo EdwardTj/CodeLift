@@ -1,0 +1,27 @@
+{
+  "id": "class-raii-guard",
+  "title": "RAII守卫 - 资源自动管理",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["raii", "guard", "scope-guard", "resource-management"],
+  "manual_anchor": "classes#raii",
+  "description_md": "**RAII (Resource Acquisition Is Initialization)** 是 C++ 的核心惯用法：在构造函数中获取资源，在析构函数中释放资源，利用对象生命周期自动管理资源。\n\n## 任务\n实现一个 `ScopeGuard` 类，在构造时输出 `\"ENTER: <message>\"`，析构时输出 `\"EXIT: <message>\"`，用于追踪函数或代码块的进入/退出。\n\n## 应用场景\n```cpp\nvoid doWork() {\n    ScopeGuard guard(\"doWork\");  // 构造输出 ENTER\n    // ... 无论正常返回还是异常抛出 ...\n}  // guard 析构，自动输出 EXIT\n```\n\n## 输入格式\n一个字符串消息。\n\n## 输出格式\n```\nENTER: <message>\n做一些工作...\nEXIT: <message>\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n\n// RAII 守卫：构造时输出 ENTER，析构时输出 EXIT\nclass ScopeGuard {\nprivate:\n    std::string msg;\n\npublic:\n    ScopeGuard(const std::string& m) : msg(m) {\n        // TODO: 输出 \"ENTER: \" + msg\n        std::cout << \"ENTER: \" << msg << std::endl;\n    }\n\n    ~ScopeGuard() {\n        // TODO: 输出 \"EXIT: \" + msg\n        std::cout << \"EXIT: \" << msg << std::endl;\n    }\n\n    // 禁止拷贝（守卫语义上不应拷贝）\n    ScopeGuard(const ScopeGuard&) = delete;\n    ScopeGuard& operator=(const ScopeGuard&) = delete;\n};\n\nvoid doWork() {\n    std::cout << \"做一些工作...\" << std::endl;\n}\n\nint main() {\n    std::string message;\n    std::getline(std::cin, message);\n\n    {\n        ScopeGuard guard(message);\n        doWork();\n    }  // guard 在这里析构\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n\nclass ScopeGuard {\nprivate:\n    std::string msg;\n\npublic:\n    ScopeGuard(const std::string& m) : msg(m) {\n        std::cout << \"ENTER: \" << msg << std::endl;\n    }\n\n    ~ScopeGuard() {\n        std::cout << \"EXIT: \" << msg << std::endl;\n    }\n\n    ScopeGuard(const ScopeGuard&) = delete;\n    ScopeGuard& operator=(const ScopeGuard&) = delete;\n};\n\nvoid doWork() {\n    std::cout << \"做一些工作...\" << std::endl;\n}\n\nint main() {\n    std::string message;\n    std::getline(std::cin, message);\n\n    {\n        ScopeGuard guard(message);\n        doWork();\n    }\n\n    return 0;\n}\n",
+  "hints": [
+    "RAII 核心：构造 = 获取资源，析构 = 释放资源。对象生命期结束时析构函数一定被调用（即使发生异常）。",
+    "ScopeGuard 的构造和析构分别用 std::cout 输出 \"ENTER: \" 和 \"EXIT: \" 加 message。",
+    "删除拷贝构造和拷贝赋值（= delete）防止守卫被意外复制，确保每个作用域只有一个守卫实例。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "critical_section\n",
+      "stdout": "ENTER: critical_section\n做一些工作...\nEXIT: critical_section\n"
+    },
+    {
+      "stdin": "transaction\n",
+      "stdout": "ENTER: transaction\n做一些工作...\nEXIT: transaction\n"
+    }
+  ],
+  "expected_lines_range": [15, 40]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "modern-constexpr-if-advanced",
+  "title": "constexpr进阶 - 编译期计算斐波那契",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["constexpr", "c++17", "compile-time", "fibonacci", "template"],
+  "manual_anchor": "modern#constexpr",
+  "description_md": "练习 C++17 的 `constexpr` 进阶用法：在编译期完成计算。\n\n编写两个版本的斐波那契数列计算函数：\n1. `constexprFib`：使用 `constexpr` 函数的迭代版本，可在编译期和运行期使用\n2. `templateFib<N>`：使用模板元编程的递归版本，纯编译期计算\n\n要求：\n- `constexprFib` 使用循环实现，计算第 n 项斐波那契数（0-based：F(0)=0, F(1)=1, F(2)=1, F(3)=2, ...）\n- 使用 `static_assert` 验证 `constexprFib(10)` 在编译期等于 55\n- 将 `templateFib<10>` 的结果存入 `constexpr` 变量并输出\n\n在 `main` 中读入整数 n，用 `constexprFib(n)` 计算并输出（运行期调用）\n\n## 输入格式\n一个整数 N（0 <= N <= 30）\n\n## 输出格式\n第一行：编译期 templateFib<10> 的结果\n第二行：运行期 constexprFib(N) 的结果\n\n## 输入示例\n```\n10\n```\n\n## 预期输出\n```\n55\n55\n```",
+  "starter_code": "#include <iostream>\n\n// TODO: 实现 constexprFib，使用循环在编译期/运行期计算斐波那契数\n// constexpr int constexprFib(int n) {\n//     if (n <= 1) return n;\n//     int a = 0, b = 1;\n//     for (int i = 2; i <= n; ++i) {\n//         int tmp = a + b;\n//         a = b;\n//         b = tmp;\n//     }\n//     return b;\n// }\n\n// TODO: 使用 static_assert 验证编译期计算\n// static_assert(constexprFib(10) == 55, \"Fibonacci(10) should be 55\");\n\n// TODO: 实现模板元编程版本的斐波那契\n// template<int N>\n// struct TemplateFib {\n//     static constexpr int value = TemplateFib<N-1>::value + TemplateFib<N-2>::value;\n// };\n// template<> struct TemplateFib<0> { static constexpr int value = 0; };\n// template<> struct TemplateFib<1> { static constexpr int value = 1; };\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // TODO: 输出 TemplateFib<10>::value\n    // TODO: 输出 constexprFib(n)\n    std::cout << \"55\" << std::endl;  // 占位\n    std::cout << n << std::endl;      // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nconstexpr int constexprFib(int n) {\n    if (n <= 1) return n;\n    int a = 0, b = 1;\n    for (int i = 2; i <= n; ++i) {\n        int tmp = a + b;\n        a = b;\n        b = tmp;\n    }\n    return b;\n}\n\nstatic_assert(constexprFib(10) == 55, \"Fibonacci(10) should be 55\");\n\ntemplate<int N>\nstruct TemplateFib {\n    static constexpr int value = TemplateFib<N - 1>::value + TemplateFib<N - 2>::value;\n};\n\ntemplate<>\nstruct TemplateFib<0> {\n    static constexpr int value = 0;\n};\n\ntemplate<>\nstruct TemplateFib<1> {\n    static constexpr int value = 1;\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::cout << TemplateFib<10>::value << std::endl;\n    std::cout << constexprFib(n) << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "constexpr 函数在 C++14 起允许使用循环和局部变量，在编译期被调用时完全在编译期求值。",
+    "static_assert 在编译期验证表达式为 true，若为 false 则编译失败，用于确保编译期计算正确。",
+    "模板元编程递归：TemplateFib<N>::value = TemplateFib<N-1>::value + TemplateFib<N-2>::value，需特化 N=0 和 N=1 作为终止条件。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "10\n",
+      "stdout": "55\n55\n"
+    },
+    {
+      "stdin": "20\n",
+      "stdout": "55\n6765\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

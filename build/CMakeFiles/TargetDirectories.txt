@@ -1,0 +1,5 @@
+D:/Project/QtProject/cpp-learner-bundle/CodeLift/build/CMakeFiles/CodeLift.dir
+D:/Project/QtProject/cpp-learner-bundle/CodeLift/build/CMakeFiles/edit_cache.dir
+D:/Project/QtProject/cpp-learner-bundle/CodeLift/build/CMakeFiles/rebuild_cache.dir
+D:/Project/QtProject/cpp-learner-bundle/CodeLift/build/CMakeFiles/CodeLift_autogen_timestamp_deps.dir
+D:/Project/QtProject/cpp-learner-bundle/CodeLift/build/CMakeFiles/CodeLift_autogen.dir

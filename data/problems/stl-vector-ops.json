@@ -1,0 +1,27 @@
+{
+  "id": "stl-vector-ops",
+  "title": "vector增删查改与reserve",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["vector", "stl", "container"],
+  "manual_anchor": "stl#vector",
+  "description_md": "练习 `std::vector` 的常用操作。读入 N 个整数存入 vector，然后依次执行以下操作：\n\n1. 使用 `push_back` 在末尾追加一个元素\n2. 使用 `pop_back` 删除末尾元素\n3. 使用 `[]` 运算符修改指定位置元素\n4. 使用 `size()` 输出当前元素个数\n5. 使用范围 for 循环遍历输出所有元素\n\n## 输入格式\n第一行：整数 N 和 Q\n接下来 N 个整数（初始数据）\n接下来 Q 行操作：\n- `add x`：末尾追加 x\n- `del`：删除末尾\n- `set i x`：将第 i 个位置（从 0 开始）的元素改为 x\n\n每完成一步操作后输出当前 vector 的 size。所有操作完成后，顺序输出 vector 中所有元素（空格分隔）。\n\n## 输入示例\n```\n3 4\n1 2 3\nadd 4\ndel\nset 0 10\nadd 5\n```\n\n## 预期输出\n```\n4\n3\n3\n4\n10 2 3 5\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <string>\n\nint main() {\n    int n, q;\n    std::cin >> n >> q;\n    std::vector<int> vec;\n\n    // TODO: 读入 n 个整数，push_back 到 vec\n\n    std::string cmd;\n    for (int i = 0; i < q; ++i) {\n        std::cin >> cmd;\n        // TODO: 根据 cmd 执行对应操作\n        // \"add x\" -> vec.push_back(x)\n        // \"del\"   -> vec.pop_back()\n        // \"set i x\" -> vec[i] = x\n        // 每次操作后输出 vec.size()\n    }\n\n    // TODO: 遍历输出 vec 中所有元素（空格分隔），最后换行\n    for (size_t i = 0; i < vec.size(); ++i) {\n        // 输出 vec[i]，如果 i != vec.size()-1 则加空格\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <string>\n\nint main() {\n    int n, q;\n    std::cin >> n >> q;\n    std::vector<int> vec;\n\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        vec.push_back(x);\n    }\n\n    std::string cmd;\n    for (int i = 0; i < q; ++i) {\n        std::cin >> cmd;\n        if (cmd == \"add\") {\n            int x;\n            std::cin >> x;\n            vec.push_back(x);\n        } else if (cmd == \"del\") {\n            if (!vec.empty()) {\n                vec.pop_back();\n            }\n        } else if (cmd == \"set\") {\n            int idx, x;\n            std::cin >> idx >> x;\n            if (idx >= 0 && static_cast<size_t>(idx) < vec.size()) {\n                vec[idx] = x;\n            }\n        }\n        std::cout << vec.size() << std::endl;\n    }\n\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "读入 N 个整数时，用 for 循环 + std::cin + vec.push_back(x) 即可完成初始化。",
+    "根据 cmd 字符串判断操作：\"add\" 后跟一个整数，\"del\" 无参数，\"set\" 后跟索引和值。",
+    "遍历输出时，第一个元素前不加空格，之后的每个元素前加一个空格，最后输出 std::endl。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "3 4\n1 2 3\nadd 4\ndel\nset 0 10\nadd 5\n",
+      "stdout": "4\n3\n3\n4\n10 2 3 5\n"
+    },
+    {
+      "stdin": "0 3\nadd 7\nadd 8\ndel\n",
+      "stdout": "1\n2\n1\n7\n"
+    }
+  ],
+  "expected_lines_range": [20, 50]
+}

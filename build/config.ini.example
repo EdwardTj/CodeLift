@@ -1,0 +1,17 @@
+[Database]
+host=localhost
+port=3306
+database=codeLift
+username=root
+password=
+
+[Compiler]
+path=g++
+standard=c++17
+timeout=3000
+max_output=65536
+
+[General]
+theme=light
+autosave_debounce=30000
+max_autosaves=50

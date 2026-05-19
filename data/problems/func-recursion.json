@@ -1,0 +1,31 @@
+{
+  "id": "func-recursion",
+  "title": "递归函数 - 阶乘与斐波那契",
+  "topic": "函数",
+  "difficulty": "easy",
+  "tags": ["recursion", "factorial", "fibonacci", "function", "cpp11"],
+  "manual_anchor": "functions#recursion",
+  "description_md": "练习递归函数，实现两个经典算法：**阶乘**和**斐波那契数列**。\n\n请实现两个递归函数：\n\n1. `unsigned long long factorial(int n)` — 计算 n 的阶乘 n!。\n   - 递归终止条件：`if (n <= 1) return 1;`\n   - 递归公式：`return n * factorial(n - 1);`\n\n2. `unsigned long long fibonacci(int n)` — 计算第 n 个斐波那契数（从 0 开始计数）。\n   - F(0) = 0, F(1) = 1\n   - 递归公式：`return fibonacci(n - 1) + fibonacci(n - 2);`\n\n在 `main` 中，从标准输入读入一个整数 `n`（0 <= n <= 20），输出 `n!` 和 `F(n)`，每行一个。\n\n## 输入示例\n```\n10\n```\n\n## 预期输出\n```\n3628800\n55\n```\n\n说明：10! = 3628800，F(10) = 55。",
+  "starter_code": "#include <iostream>\n\n// TODO: 实现 unsigned long long factorial(int n)\n\n// TODO: 实现 unsigned long long fibonacci(int n)\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // TODO: 输出 factorial(n)\n    // TODO: 输出 fibonacci(n)\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nunsigned long long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nunsigned long long fibonacci(int n) {\n    if (n == 0) return 0;\n    if (n == 1) return 1;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::cout << factorial(n) << std::endl;\n    std::cout << fibonacci(n) << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "递归函数必须有一个明确的终止条件（base case），否则会导致无限递归和栈溢出。",
+    "阶乘的递归公式：n! = n * (n-1)!，终止条件：0! = 1, 1! = 1。",
+    "斐波那契的递归公式：F(n) = F(n-1) + F(n-2)，终止条件：F(0)=0, F(1)=1。注意：纯递归实现时间复杂度为 O(2^n)，本题 n<=20 可接受。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "10\n",
+      "stdout": "3628800\n55\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "1\n0\n"
+    },
+    {
+      "stdin": "5\n",
+      "stdout": "120\n5\n"
+    }
+  ],
+  "expected_lines_range": [10, 30]
+}

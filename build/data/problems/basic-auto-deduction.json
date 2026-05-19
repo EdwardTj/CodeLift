@@ -1,0 +1,27 @@
+{
+  "id": "basic-auto-deduction",
+  "title": "auto 类型推导练习",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["auto", "type-deduction", "cpp11"],
+  "manual_anchor": "basics#auto",
+  "description_md": "使用 `auto` 关键字声明变量，观察 C++ 编译器如何自动推导类型。\n\n请完成以下任务：\n\n1. 用 `auto` 声明一个整数变量 `a`，初始化为 `42`，输出 `sizeof(a)`。\n2. 用 `auto` 声明一个浮点变量 `b`，初始化为 `3.14`，输出 `sizeof(b)`。\n3. 用 `auto&` 声明一个引用 `c` 绑定到 `int` 变量 `x = 10`；然后通过 `c` 修改 `x` 的值为 `99`，输出修改后的 `x`。\n4. 用 `const auto` 声明一个变量 `d`，初始化为 `int` 值 `100`，然后尝试修改它（代码中请写注释说明为什么不能修改）。\n5. 用 `auto` 声明一个字符串变量 `s`，初始化为 `\"hello\"`，输出 `s`。\n\n## 预期输出\n```\n4\n8\n99\n100\nhello\n```\n\n说明：\n- `42` 是 `int`，`sizeof(int)` = 4。\n- `3.14` 是 `double`，`sizeof(double)` = 8。\n- `auto&` 推导为 `int&`，修改引用会影响原变量。\n- `const auto` 推导为 `const int`，不能修改。\n- `\"hello\"` 推导为 `const char*`。",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 1. auto 推导 int\n    auto a = 42;\n    // TODO: 输出 sizeof(a)\n\n    // 2. auto 推导 double\n    auto b = 3.14;\n    // TODO: 输出 sizeof(b)\n\n    // 3. auto& 推导引用\n    int x = 10;\n    auto& c = x;\n    // TODO: 通过 c 修改 x 的值为 99，然后输出 x\n\n    // 4. const auto 推导\n    const auto d = 100;\n    // TODO: 输出 d\n    // (不能修改 d，因为它是 const)\n\n    // 5. auto 推导字符串\n    auto s = \"hello\";\n    // TODO: 输出 s\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 1. auto 推导 int\n    auto a = 42;\n    std::cout << sizeof(a) << std::endl;\n\n    // 2. auto 推导 double\n    auto b = 3.14;\n    std::cout << sizeof(b) << std::endl;\n\n    // 3. auto& 推导引用\n    int x = 10;\n    auto& c = x;\n    c = 99;\n    std::cout << x << std::endl;\n\n    // 4. const auto 推导\n    const auto d = 100;\n    std::cout << d << std::endl;\n    // 不能修改 d，因为它是 const\n\n    // 5. auto 推导字符串\n    auto s = \"hello\";\n    std::cout << s << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "auto 会根据初始化表达式的类型自动推导：整数常量默认推导为 int，浮点常量默认推导为 double。",
+    "auto& 保留引用属性，推导出的引用类型可以修改其所绑定的变量。",
+    "const auto 推导出 const 类型，变量不可修改。用 sizeof 检查类型大小时注意 int=4, double=8。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "4\n8\n99\n100\nhello\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "4\n8\n99\n100\nhello\n"
+    }
+  ],
+  "expected_lines_range": [12, 30]
+}

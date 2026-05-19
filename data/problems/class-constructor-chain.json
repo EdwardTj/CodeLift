@@ -1,0 +1,27 @@
+{
+  "id": "class-constructor-chain",
+  "title": "构造函数 - 默认/带参/委托构造",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["constructor", "delegating-constructor", "default-constructor"],
+  "manual_anchor": "classes#constructor",
+  "description_md": "实现一个 `Book` 类，理解三种构造函数的用法与**委托构造**（C++11）。\n\n## 任务\n1. 补全**默认构造函数**：title=\"Untitled\", pages=0\n2. 补全**带参构造函数**：接收 title 和 pages\n3. 使用**委托构造**让默认构造函数调用带参构造函数\n\n## 委托构造语法\n```cpp\nBook() : Book(\"Untitled\", 0) {}  // 委托给带参构造\n```\n\n## 输入格式\n```\n<title>\n<pages>\n```\n\n## 输出格式\n```\n默认: <Untitled>, 0页\n自定义: <title>, <pages>页\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n\nclass Book {\nprivate:\n    std::string title;\n    int pages;\n\npublic:\n    // 默认构造函数 — TODO: 使用委托构造，调用 Book(\"Untitled\", 0)\n    Book() {\n        // TODO: 改为 Book() : Book(\"Untitled\", 0) {}\n        title = \"Untitled\";\n        pages = 0;\n    }\n\n    // 带参构造函数 — TODO: 使用初始化列表补全\n    Book(const std::string& t, int p) {\n        // TODO: 改为 Book(const std::string& t, int p) : title(t), pages(p) {}\n        title = t;\n        pages = p;\n    }\n\n    void print() const {\n        std::cout << title << \", \" << pages << \"页\";\n    }\n};\n\nint main() {\n    std::string title;\n    int pages;\n    std::getline(std::cin, title);\n    std::cin >> pages;\n\n    Book defaultBook;\n    std::cout << \"默认: \";\n    defaultBook.print();\n    std::cout << std::endl;\n\n    Book customBook(title, pages);\n    std::cout << \"自定义: \";\n    customBook.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n\nclass Book {\nprivate:\n    std::string title;\n    int pages;\n\npublic:\n    // 默认构造函数 — 委托给带参构造函数\n    Book() : Book(\"Untitled\", 0) {}\n\n    // 带参构造函数 — 使用初始化列表\n    Book(const std::string& t, int p) : title(t), pages(p) {}\n\n    void print() const {\n        std::cout << title << \", \" << pages << \"页\";\n    }\n};\n\nint main() {\n    std::string title;\n    int pages;\n    std::getline(std::cin, title);\n    std::cin >> pages;\n\n    Book defaultBook;\n    std::cout << \"默认: \";\n    defaultBook.print();\n    std::cout << std::endl;\n\n    Book customBook(title, pages);\n    std::cout << \"自定义: \";\n    customBook.print();\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "委托构造语法：Book() : Book(\"Untitled\", 0) {}，即在初始化列表中调用同类另一个构造函数。",
+    "初始化列表语法：Book(const string& t, int p) : title(t), pages(p) {}，用冒号后跟成员变量(参数)的格式。",
+    "最终代码中，默认构造函数体为空，初始化列表调用 Book(\"Untitled\", 0)；带参构造函数使用 title(t), pages(p) 初始化。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "C++ Primer\n500\n",
+      "stdout": "默认: Untitled, 0页\n自定义: C++ Primer, 500页\n"
+    },
+    {
+      "stdin": "Effective Modern C++\n320\n",
+      "stdout": "默认: Untitled, 0页\n自定义: Effective Modern C++, 320页\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

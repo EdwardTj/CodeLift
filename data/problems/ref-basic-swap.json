@@ -1,0 +1,30 @@
+{
+  "id": "ref-basic-swap",
+  "title": "实现 swap 函数（值传递 vs 引用传递）",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["reference", "function-arg", "cpp11"],
+  "manual_anchor": "references#lvalue-ref",
+  "description_md": "写出两个版本的 `swap` 函数，对比理解**值传递**和**引用传递**的差异：\n\n1. `swapByValue(int a, int b)`：用值传递交换\n2. `swapByRef(int& a, int& b)`：用引用传递交换\n\n然后在 `main` 中读入两个整数 `a` 和 `b`，分别调用两个版本，按下面格式输出结果。\n\n## 输入示例\n```\n3 7\n```\n\n## 预期输出\n```\n值传递后: a=3 b=7\n引用传递后: a=7 b=3\n```",
+  "starter_code": "#include <iostream>\n\nvoid swapByValue(int a, int b) {\n    int tmp = a; a = b; b = tmp;\n}\n\nvoid swapByRef(int& a, int& b) {\n    // TODO: 在这里补全\n}\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n\n    int x = a, y = b;\n    swapByValue(x, y);\n    std::cout << \"值传递后: a=\" << x << \" b=\" << y << std::endl;\n\n    int p = a, q = b;\n    swapByRef(p, q);\n    std::cout << \"引用传递后: a=\" << p << \" b=\" << q << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nvoid swapByValue(int a, int b) {\n    int tmp = a; a = b; b = tmp;\n}\n\nvoid swapByRef(int& a, int& b) {\n    int tmp = a; a = b; b = tmp;\n}\n\nint main() {\n    int a, b;\n    std::cin >> a >> b;\n\n    int x = a, y = b;\n    swapByValue(x, y);\n    std::cout << \"值传递后: a=\" << x << \" b=\" << y << std::endl;\n\n    int p = a, q = b;\n    swapByRef(p, q);\n    std::cout << \"引用传递后: a=\" << p << \" b=\" << q << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "值传递时形参是实参的副本，函数内修改不影响外部变量。",
+    "引用类型写作 T&，形参与实参指向同一对象，函数内修改会反映到外部。",
+    "swapByRef 实现：声明一个临时变量保存 a，把 b 赋值给 a，再把临时变量赋值给 b。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "3 7\n",
+      "stdout": "值传递后: a=3 b=7\n引用传递后: a=7 b=3\n"
+    },
+    {
+      "stdin": "-5 0\n",
+      "stdout": "值传递后: a=-5 b=0\n引用传递后: a=0 b=-5\n"
+    },
+    {
+      "stdin": "100 100\n",
+      "stdout": "值传递后: a=100 b=100\n引用传递后: a=100 b=100\n"
+    }
+  ]
+}

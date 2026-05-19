@@ -1,0 +1,27 @@
+{
+  "id": "stl-iterator-distance",
+  "title": "迭代器 - distance/advance/遍历",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["iterator", "stl", "distance", "advance"],
+  "manual_anchor": "stl#iterator",
+  "description_md": "练习迭代器的基本操作：`std::distance`、`std::advance` 以及使用迭代器遍历容器。\n\n读入 N 个整数存入 `std::vector<int>`，完成以下操作：\n1. 使用正向迭代器遍历并输出所有元素\n2. 使用 `std::distance` 计算首尾迭代器之间的距离（应等于元素个数）\n3. 使用 `std::advance` 将迭代器移动到中间位置，输出该元素\n\n## 输入格式\n第一行：整数 N\n第二行：N 个整数（空格分隔）\n\n## 输出格式\n第一行：所有元素（空格分隔，使用迭代器遍历）\n第二行：distance(begin, end) 的值\n第三行：中间位置的元素（索引为 N/2，整数除法向下取整）\n\n## 输入示例\n```\n5\n10 20 30 40 50\n```\n\n## 预期输出\n```\n10 20 30 40 50\n5\n30\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <iterator>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // TODO: 使用正向迭代器遍历 vec，输出所有元素（空格分隔）\n    // for (auto it = vec.begin(); it != vec.end(); ++it) {\n    //     if (it != vec.begin()) std::cout << \" \";\n    //     std::cout << *it;\n    // }\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    // TODO: 使用 std::distance 计算 vec.begin() 到 vec.end() 的距离，输出\n    // auto dist = std::distance(vec.begin(), vec.end());\n    // std::cout << dist << std::endl;\n    std::cout << vec.size() << std::endl; // 占位，需改为用 distance\n\n    // TODO: 使用 std::advance 将迭代器移动到 N/2 位置，输出该元素\n    // auto mid = vec.begin();\n    // std::advance(mid, n / 2);\n    // std::cout << *mid << std::endl;\n    std::cout << vec[n / 2] << std::endl; // 占位，需改为用 advance\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <iterator>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // 使用正向迭代器遍历输出\n    for (auto it = vec.begin(); it != vec.end(); ++it) {\n        if (it != vec.begin()) std::cout << \" \";\n        std::cout << *it;\n    }\n    std::cout << std::endl;\n\n    // distance\n    auto dist = std::distance(vec.begin(), vec.end());\n    std::cout << dist << std::endl;\n\n    // advance to middle\n    auto mid = vec.begin();\n    std::advance(mid, n / 2);\n    std::cout << *mid << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "正向迭代器遍历：for (auto it = vec.begin(); it != vec.end(); ++it)，用 *it 获取元素值。",
+    "std::distance 接受两个迭代器，返回它们之间的元素个数：std::distance(vec.begin(), vec.end())。",
+    "std::advance(it, n) 将迭代器 it 向前移动 n 个位置。这里移动到 n/2（整数除法）位置。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\n10 20 30 40 50\n",
+      "stdout": "10 20 30 40 50\n5\n30\n"
+    },
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "stdout": "1 2 3 4\n4\n3\n"
+    }
+  ],
+  "expected_lines_range": [15, 35]
+}

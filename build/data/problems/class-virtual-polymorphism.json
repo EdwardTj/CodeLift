@@ -1,0 +1,31 @@
+{
+  "id": "class-virtual-polymorphism",
+  "title": "虚函数与多态 - 动物叫声",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["virtual-function", "polymorphism", "dynamic-binding", "vtable"],
+  "manual_anchor": "classes#virtual",
+  "description_md": "实现一个动物多态体系，理解**虚函数**如何实现运行时动态绑定。\n\n## 任务\n1. 基类 `Animal` 有 `virtual std::string sound() const`\n2. `Dog` 重写返回 `\"Woof!\"`\n3. `Cat` 重写返回 `\"Meow!\"`\n4. `Cow` 重写返回 `\"Moo!\"`\n5. 在 `main` 中通过基类指针调用，观察多态行为\n\n## 虚函数要点\n- 声明为 `virtual` 的函数在运行时根据**实际对象类型**决定调用哪个版本\n- 派生类重写时建议加 `override` 关键字\n\n## 输入格式\n一个字符：D=Dog, C=Cat, W=Cow。\n\n## 输出格式\n```\n动物叫声: <sound>\n多态调用成功!\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n\nclass Animal {\npublic:\n    virtual std::string sound() const {\n        return \"???\";\n    }\n    virtual ~Animal() {}  // 虚析构函数\n};\n\n// TODO: 实现 Dog 类\nclass Dog : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Woof!\";\n    }\n};\n\n// TODO: 实现 Cat 类\nclass Cat : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Meow!\";\n    }\n};\n\n// TODO: 实现 Cow 类\nclass Cow : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Moo!\";\n    }\n};\n\nint main() {\n    char choice;\n    std::cin >> choice;\n\n    Animal* animal = nullptr;\n\n    // TODO: 根据 choice 创建对应的动物对象\n    if (choice == 'D') {\n        animal = new Dog();\n    } else if (choice == 'C') {\n        animal = new Cat();\n    } else if (choice == 'W') {\n        animal = new Cow();\n    }\n\n    if (animal) {\n        std::cout << \"动物叫声: \" << animal->sound() << std::endl;\n        std::cout << \"多态调用成功!\" << std::endl;\n        delete animal;\n    }\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n\nclass Animal {\npublic:\n    virtual std::string sound() const {\n        return \"???\";\n    }\n    virtual ~Animal() {}\n};\n\nclass Dog : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Woof!\";\n    }\n};\n\nclass Cat : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Meow!\";\n    }\n};\n\nclass Cow : public Animal {\npublic:\n    std::string sound() const override {\n        return \"Moo!\";\n    }\n};\n\nint main() {\n    char choice;\n    std::cin >> choice;\n\n    Animal* animal = nullptr;\n\n    if (choice == 'D') {\n        animal = new Dog();\n    } else if (choice == 'C') {\n        animal = new Cat();\n    } else if (choice == 'W') {\n        animal = new Cow();\n    }\n\n    if (animal) {\n        std::cout << \"动物叫声: \" << animal->sound() << std::endl;\n        std::cout << \"多态调用成功!\" << std::endl;\n        delete animal;\n    }\n\n    return 0;\n}\n",
+  "hints": [
+    "virtual 关键字告诉编译器使用动态绑定，运行时通过 vtable 查找正确的函数版本。",
+    "派生类中 sound() 的签名必须与基类完全一致（返回类型、参数列表、const 限定符），加 override 可以防止拼写错误。",
+    "基类析构函数必须声明为 virtual，否则通过基类指针 delete 派生对象时不会调用派生类析构。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "D\n",
+      "stdout": "动物叫声: Woof!\n多态调用成功!\n"
+    },
+    {
+      "stdin": "C\n",
+      "stdout": "动物叫声: Meow!\n多态调用成功!\n"
+    },
+    {
+      "stdin": "W\n",
+      "stdout": "动物叫声: Moo!\n多态调用成功!\n"
+    }
+  ],
+  "expected_lines_range": [20, 55]
+}

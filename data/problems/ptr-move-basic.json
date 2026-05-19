@@ -1,0 +1,27 @@
+{
+  "id": "ptr-move-basic",
+  "title": "std::move基础 - 转移所有权",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["move-semantics", "ownership", "cpp11"],
+  "manual_anchor": "references#move",
+  "description_md": "理解 `std::move` 的本质：将左值**强制转换为右值引用**，从而触发移动语义，实现资源的「转移」而非「拷贝」。\n\n## 场景\n用 `std::string` 演示：\n1. 拷贝构造：原对象保持不变\n2. 移动构造：原对象变为「有效但未指定」状态（通常为空）\n\n## 任务\n补全 `transfer` 函数：接收一个 `std::string` 的右值引用，将其内容转移到全局 `g_data` 中，并观察原字符串的变化。\n\n## 输入格式\n一行字符串。\n\n## 输出格式\n```\n拷贝后: src=<input> dest=<input>\n移动后: src= dest=<input>\n```\n注意：移动后 src 应为空字符串。",
+  "starter_code": "#include <iostream>\n#include <string>\n#include <utility>\n\nstd::string g_data;\n\n// 通过右值引用接收，移动字符串到 g_data\nvoid transfer(std::string&& s) {\n    // TODO: 使用 std::move 将 s 移动到 g_data\n    // 提示：g_data = std::move(s);\n}\n\nint main() {\n    std::string input;\n    std::getline(std::cin, input);\n\n    // 1. 拷贝：原字符串不变\n    std::string src1 = input;\n    std::string dest1 = src1;  // 拷贝构造\n    std::cout << \"拷贝后: src=\" << src1 << \" dest=\" << dest1 << std::endl;\n\n    // 2. 移动：原字符串被掏空\n    std::string src2 = input;\n    transfer(std::move(src2));\n    std::cout << \"移动后: src=\" << src2 << \" dest=\" << g_data << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n#include <utility>\n\nstd::string g_data;\n\n// 通过右值引用接收，移动字符串到 g_data\nvoid transfer(std::string&& s) {\n    g_data = std::move(s);\n}\n\nint main() {\n    std::string input;\n    std::getline(std::cin, input);\n\n    // 1. 拷贝：原字符串不变\n    std::string src1 = input;\n    std::string dest1 = src1;\n    std::cout << \"拷贝后: src=\" << src1 << \" dest=\" << dest1 << std::endl;\n\n    // 2. 移动：原字符串被掏空\n    std::string src2 = input;\n    transfer(std::move(src2));\n    std::cout << \"移动后: src=\" << src2 << \" dest=\" << g_data << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::move 不移动任何东西，它只是把左值强制转换为右值引用，真正的移动发生在赋值/构造时。",
+    "在 transfer 中，参数 s 虽然是右值引用类型，但 s 本身是左值，需要用 std::move(s) 再次转为右值才能触发移动赋值。",
+    "实现代码：g_data = std::move(s); 移动后 s 变为空字符串（C++ 标准规定移动后对象处于「有效但未指定」状态）。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "HelloWorld\n",
+      "stdout": "拷贝后: src=HelloWorld dest=HelloWorld\n移动后: src= dest=HelloWorld\n"
+    },
+    {
+      "stdin": "C++Move\n",
+      "stdout": "拷贝后: src=C++Move dest=C++Move\n移动后: src= dest=C++Move\n"
+    }
+  ],
+  "expected_lines_range": [15, 38]
+}

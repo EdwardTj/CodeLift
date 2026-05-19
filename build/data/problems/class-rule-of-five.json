@@ -1,0 +1,31 @@
+{
+  "id": "class-rule-of-five",
+  "title": "三五法则 - 完整实现一个管理资源的类",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["rule-of-five", "raii", "resource-management", "cpp11"],
+  "manual_anchor": "classes#rule-of-five",
+  "description_md": "**三五法则（Rule of Five）**：如果一个类需要自定义析构函数、拷贝构造或拷贝赋值中的任意一个，那么它大概率也需要自定义全部五个：\n1. 析构函数 `~T()`\n2. 拷贝构造函数 `T(const T&)`\n3. 拷贝赋值 `T& operator=(const T&)`\n4. 移动构造函数 `T(T&&) noexcept`\n5. 移动赋值 `T& operator=(T&&) noexcept`\n\n## 任务\n为 `Resource` 类（管理一个 `int*` 动态内存）补全**拷贝赋值运算符**和**移动赋值运算符**。\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\nr1=<n> r2=<n+10>\n```",
+  "starter_code": "#include <iostream>\n\nclass Resource {\nprivate:\n    int* ptr;\n\npublic:\n    Resource(int val) : ptr(new int(val)) {}\n\n    ~Resource() { delete ptr; }\n\n    // 拷贝构造\n    Resource(const Resource& other) : ptr(new int(*other.ptr)) {}\n\n    // 移动构造\n    Resource(Resource&& other) noexcept : ptr(other.ptr) {\n        other.ptr = nullptr;\n    }\n\n    // 拷贝赋值 — TODO: 补全\n    Resource& operator=(const Resource& other) {\n        // TODO: 防止自赋值；释放旧资源；深拷贝新资源\n        if (this != &other) {\n            delete ptr;\n            ptr = new int(*other.ptr);\n        }\n        return *this;\n    }\n\n    // 移动赋值 — TODO: 补全\n    Resource& operator=(Resource&& other) noexcept {\n        // TODO: 防止自赋值；释放旧资源；接管 other 资源；置空 other\n        if (this != &other) {\n            delete ptr;\n            ptr = other.ptr;\n            other.ptr = nullptr;\n        }\n        return *this;\n    }\n\n    int get() const { return *ptr; }\n    void set(int v) { *ptr = v; }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    Resource r1(n);\n    Resource r2(n + 100);\n    r2 = r1;           // 拷贝赋值\n    r2.set(r2.get() + 10);\n\n    std::cout << \"r1=\" << r1.get() << \" r2=\" << r2.get() << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nclass Resource {\nprivate:\n    int* ptr;\n\npublic:\n    Resource(int val) : ptr(new int(val)) {}\n\n    ~Resource() { delete ptr; }\n\n    // 拷贝构造\n    Resource(const Resource& other) : ptr(new int(*other.ptr)) {}\n\n    // 移动构造\n    Resource(Resource&& other) noexcept : ptr(other.ptr) {\n        other.ptr = nullptr;\n    }\n\n    // 拷贝赋值\n    Resource& operator=(const Resource& other) {\n        if (this != &other) {\n            delete ptr;\n            ptr = new int(*other.ptr);\n        }\n        return *this;\n    }\n\n    // 移动赋值\n    Resource& operator=(Resource&& other) noexcept {\n        if (this != &other) {\n            delete ptr;\n            ptr = other.ptr;\n            other.ptr = nullptr;\n        }\n        return *this;\n    }\n\n    int get() const { return *ptr; }\n    void set(int v) { *ptr = v; }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    Resource r1(n);\n    Resource r2(n + 100);\n    r2 = r1;\n    r2.set(r2.get() + 10);\n\n    std::cout << \"r1=\" << r1.get() << \" r2=\" << r2.get() << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "拷贝赋值三步走：① if (this != &other) 防止自赋值；② delete ptr 释放旧资源；③ ptr = new int(*other.ptr) 深拷贝。",
+    "移动赋值三步走：① if (this != &other) 防止自赋值；② delete ptr 释放旧资源；③ ptr = other.ptr; other.ptr = nullptr 转移所有权。",
+    "赋值运算符都要 return *this 以支持链式赋值，移动赋值标记 noexcept。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n",
+      "stdout": "r1=42 r2=52\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "r1=0 r2=10\n"
+    },
+    {
+      "stdin": "100\n",
+      "stdout": "r1=100 r2=110\n"
+    }
+  ],
+  "expected_lines_range": [30, 55]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "basic-typedef-using",
+  "title": "typedef vs using 类型别名",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["typedef", "using", "type-alias", "cpp11"],
+  "manual_anchor": "basics#alias",
+  "description_md": "对比 C 语言的 `typedef` 和 C++11 的 `using` 类型别名语法。\n\n请完成以下任务：\n\n1. 用 `typedef` 定义类型别名 `IntPtr1` 为 `int*`，声明一个 `int` 变量 `x = 42`，用 `IntPtr1 p1 = &x;` 指向它，输出 `*p1`。\n2. 用 `using` 定义类型别名 `IntPtr2` 为 `int*`，声明变量 `IntPtr2 p2 = &x;`，输出 `*p2`。\n3. 用 `typedef` 定义函数指针类型 `FuncTypedef`：指向 `void(int)` 的函数指针。\n4. 用 `using` 定义函数指针类型 `FuncUsing`：指向 `void(int)` 的函数指针。用一个实际函数 `printNum(int n)` 分别赋值给两种指针并调用，输出 num 的值。\n5. 用 `using` 定义模板别名 `VecInt = std::vector<int>`（演示 using 在模板上的优势），输出 `VecInt` 的大小（即向量的初始 size 0）。\n\n## 预期输出\n```\n42\n42\n10\n10\n0\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n\n// 函数：用于函数指针演示\nvoid printNum(int n) {\n    std::cout << n << std::endl;\n}\n\nint main() {\n    // 1. typedef 定义指针别名\n    typedef int* IntPtr1;\n    int x = 42;\n    IntPtr1 p1 = &x;\n    // TODO: 输出 *p1\n\n    // 2. using 定义指针别名 (C++11)\n    using IntPtr2 = int*;\n    IntPtr2 p2 = &x;\n    // TODO: 输出 *p2\n\n    // 3. typedef 函数指针\n    typedef void (*FuncTypedef)(int);\n    FuncTypedef fp1 = printNum;\n    // TODO: 通过 fp1 调用，传入 10\n\n    // 4. using 函数指针 (C++11)\n    using FuncUsing = void (*)(int);\n    FuncUsing fp2 = printNum;\n    // TODO: 通过 fp2 调用，传入 10\n\n    // 5. using 模板别名（using 的优势）\n    using VecInt = std::vector<int>;\n    VecInt v;\n    // TODO: 输出 v.size()\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n\n// 函数：用于函数指针演示\nvoid printNum(int n) {\n    std::cout << n << std::endl;\n}\n\nint main() {\n    // 1. typedef 定义指针别名\n    typedef int* IntPtr1;\n    int x = 42;\n    IntPtr1 p1 = &x;\n    std::cout << *p1 << std::endl;\n\n    // 2. using 定义指针别名 (C++11)\n    using IntPtr2 = int*;\n    IntPtr2 p2 = &x;\n    std::cout << *p2 << std::endl;\n\n    // 3. typedef 函数指针\n    typedef void (*FuncTypedef)(int);\n    FuncTypedef fp1 = printNum;\n    fp1(10);\n\n    // 4. using 函数指针 (C++11)\n    using FuncUsing = void (*)(int);\n    FuncUsing fp2 = printNum;\n    fp2(10);\n\n    // 5. using 模板别名（using 的优势）\n    using VecInt = std::vector<int>;\n    VecInt v;\n    std::cout << v.size() << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "typedef 语法：`typedef 原类型 新别名;`，如 `typedef int* IntPtr;`。using 语法：`using 新别名 = 原类型;`，可读性更好。",
+    "函数指针 typedef：`typedef void (*FuncType)(int);`；using：`using FuncType = void (*)(int);`，后者更直观。",
+    "using 的最大优势是支持模板别名：`template<typename T> using Vec = std::vector<T>;`，这是 typedef 无法做到的。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "42\n42\n10\n10\n0\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "42\n42\n10\n10\n0\n"
+    }
+  ],
+  "expected_lines_range": [20, 40]
+}

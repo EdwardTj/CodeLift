@@ -1,0 +1,27 @@
+{
+  "id": "basic-initialization",
+  "title": "四种初始化方式对比",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["initialization", "cpp11", "uniform-init"],
+  "manual_anchor": "basics#init",
+  "description_md": "练习 C++ 中四种变量初始化方式，理解它们的差异。\n\n请完成以下任务，使用四种方式分别初始化变量并输出：\n\n1. **等号初始化 (copy init)**: `int a = 10;` 输出 `a`。\n2. **括号初始化 (direct init)**: `int b(20);` 输出 `b`。\n3. **花括号初始化 (uniform/brace init, C++11)**: `int c{30};` 输出 `c`。注意花括号初始化不允许窄化转换（narrowing）。\n4. **默认初始化 (default init)**: `int d{};` 输出 `d`（值为 0，值初始化）。\n5. **对比**: 尝试 `int e = 3.14;`（允许，输出 3）和 `int f{3.14};`（编译错误，请在代码中注释说明原因，并改用 `int f{3}`）。\n\n## 预期输出\n```\n10\n20\n30\n0\n3\n3\n```",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 1. 等号初始化 (copy initialization)\n    int a = 10;\n    // TODO: 输出 a\n\n    // 2. 括号初始化 (direct initialization)\n    int b(20);\n    // TODO: 输出 b\n\n    // 3. 花括号初始化 (uniform initialization, C++11)\n    int c{30};\n    // TODO: 输出 c\n\n    // 4. 默认初始化（值初始化，值为 0）\n    int d{};\n    // TODO: 输出 d\n\n    // 5. 窄化转换对比\n    int e = 3.14;      // 允许，截断为 3\n    // TODO: 输出 e\n\n    // int f{3.14};    // 编译错误：花括号不允许窄化转换\n    int f{3};          // 正确\n    // TODO: 输出 f\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 1. 等号初始化 (copy initialization)\n    int a = 10;\n    std::cout << a << std::endl;\n\n    // 2. 括号初始化 (direct initialization)\n    int b(20);\n    std::cout << b << std::endl;\n\n    // 3. 花括号初始化 (uniform initialization, C++11)\n    int c{30};\n    std::cout << c << std::endl;\n\n    // 4. 默认初始化（值初始化，值为 0）\n    int d{};\n    std::cout << d << std::endl;\n\n    // 5. 窄化转换对比\n    int e = 3.14;      // 允许，截断为 3\n    std::cout << e << std::endl;\n\n    // int f{3.14};    // 编译错误：花括号不允许窄化转换\n    int f{3};          // 正确\n    std::cout << f << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "等号初始化（=）是最熟悉的写法，括号初始化（()）也是传统写法，两者都允许窄化转换。",
+    "花括号初始化（{}）是 C++11 推荐的统一初始化语法，安全保护：不允许窄化转换（如 double->int 截断）。",
+    "空花括号 `int d{};` 执行值初始化，内置类型被初始化为 0，是比 `int d;`（未定义值）更安全的写法。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "10\n20\n30\n0\n3\n3\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "10\n20\n30\n0\n3\n3\n"
+    }
+  ],
+  "expected_lines_range": [15, 30]
+}

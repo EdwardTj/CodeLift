@@ -1,0 +1,27 @@
+{
+  "id": "stl-set-unique",
+  "title": "set练习 - 去重与排序",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["set", "stl", "associative-container", "unique", "sort"],
+  "manual_anchor": "stl#set",
+  "description_md": "使用 `std::set<int>` 实现去重与自动升序排列。\n\n读入 N 个整数（可能包含重复），使用 `std::set` 自动去重并排序。然后按要求输出：\n1. 去重后的元素个数\n2. 升序排列的所有元素（空格分隔）\n3. 降序排列的所有元素（空格分隔）\n\n## 输入格式\n第一行：整数 N\n第二行：N 个整数（空格分隔）\n\n## 输出格式\n第一行：去重后元素个数\n第二行：升序排列元素（空格分隔）\n第三行：降序排列元素（空格分隔）\n\n## 输入示例\n```\n8\n3 1 4 1 5 9 2 6\n```\n\n## 预期输出\n```\n7\n1 2 3 4 5 6 9\n9 6 5 4 3 2 1\n```",
+  "starter_code": "#include <iostream>\n#include <set>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::set<int> s;\n\n    // TODO: 读入 n 个整数并插入 set（自动去重、自动升序）\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        // TODO: s.insert(x);\n    }\n\n    // TODO: 输出去重后元素个数\n    std::cout << s.size() << std::endl;\n\n    // TODO: 升序遍历输出（空格分隔）\n    bool first = true;\n    for (int val : s) {\n        if (!first) std::cout << \" \";\n        std::cout << val;\n        first = false;\n    }\n    std::cout << std::endl;\n\n    // TODO: 降序遍历输出（空格分隔）\n    first = true;\n    for (auto it = s.begin(); it != s.end(); ++it) {\n        // TODO: 改为使用 rbegin()/rend() 实现降序\n        if (!first) std::cout << \" \";\n        std::cout << *it;\n        first = false;\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <set>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::set<int> s;\n\n    for (int i = 0; i < n; ++i) {\n        int x;\n        std::cin >> x;\n        s.insert(x);\n    }\n\n    std::cout << s.size() << std::endl;\n\n    bool first = true;\n    for (int val : s) {\n        if (!first) std::cout << \" \";\n        std::cout << val;\n        first = false;\n    }\n    std::cout << std::endl;\n\n    first = true;\n    for (auto it = s.rbegin(); it != s.rend(); ++it) {\n        if (!first) std::cout << \" \";\n        std::cout << *it;\n        first = false;\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::set<int> 自动按升序排列，插入重复元素会被自动忽略。使用 s.insert(x) 即可。",
+    "升序遍历直接用范围 for：for (int val : s)。s.size() 就是去重后的元素个数。",
+    "降序遍历使用反向迭代器：for (auto it = s.rbegin(); it != s.rend(); ++it)，用 *it 获取元素。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "8\n3 1 4 1 5 9 2 6\n",
+      "stdout": "7\n1 2 3 4 5 6 9\n9 6 5 4 3 2 1\n"
+    },
+    {
+      "stdin": "5\n10 10 10 10 10\n",
+      "stdout": "1\n10\n10\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

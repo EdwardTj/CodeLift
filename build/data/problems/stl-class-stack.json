@@ -1,0 +1,27 @@
+{
+  "id": "stl-class-stack",
+  "title": "类模板 - 实现通用Stack容器",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["template", "class-template", "stack", "container"],
+  "manual_anchor": "templates#class-template",
+  "description_md": "实现一个类模板 `Stack<T>`，模拟栈数据结构。\n\n要求实现以下成员函数：\n1. `push(T val)`：将 val 压入栈顶\n2. `pop()`：弹出栈顶元素（栈非空时）\n3. `top()`：返回栈顶元素的引用\n4. `empty()`：判断栈是否为空\n5. `size()`：返回栈中元素个数\n\n内部使用 `std::vector<T>` 存储数据。在 `main` 中读入一组整数，依次压栈后依次出栈打印。\n\n## 输入格式\n第一行：整数 N 表示操作次数\n接下来 N 行，每行一个操作：\n- `push x`：压入整数 x\n- `pop`：弹出栈顶元素（保证栈非空）\n\n最后输出栈中剩余元素个数，以及从栈顶到栈底依次打印所有元素。\n\n## 输入示例\n```\n5\npush 1\npush 2\npop\npush 3\npush 4\n```\n\n## 预期输出\n```\n3\n4\n3\n1\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <string>\n\ntemplate<typename T>\nclass Stack {\nprivate:\n    std::vector<T> data;\n\npublic:\n    // TODO: 实现 push 方法\n    void push(T val) {\n        // TODO: 将 val 添加到 data 末尾\n    }\n\n    // TODO: 实现 pop 方法\n    void pop() {\n        // TODO: 移除 data 末尾元素（前提：栈非空）\n    }\n\n    // TODO: 实现 top 方法，返回栈顶元素的引用\n    T& top() {\n        // TODO: 返回 data 末尾元素的引用\n        return data[0];\n    }\n\n    // TODO: 实现 empty 方法\n    bool empty() const {\n        // TODO: 判断 data 是否为空\n        return true;\n    }\n\n    // TODO: 实现 size 方法\n    size_t size() const {\n        // TODO: 返回 data 的大小\n        return 0;\n    }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Stack<int> stk;\n    std::string cmd;\n\n    for (int i = 0; i < n; ++i) {\n        std::cin >> cmd;\n        if (cmd == \"push\") {\n            int x;\n            std::cin >> x;\n            stk.push(x);\n        } else if (cmd == \"pop\") {\n            stk.pop();\n        }\n    }\n\n    std::cout << stk.size() << std::endl;\n    while (!stk.empty()) {\n        std::cout << stk.top() << std::endl;\n        stk.pop();\n    }\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <string>\n\ntemplate<typename T>\nclass Stack {\nprivate:\n    std::vector<T> data;\n\npublic:\n    void push(T val) {\n        data.push_back(val);\n    }\n\n    void pop() {\n        if (!data.empty()) {\n            data.pop_back();\n        }\n    }\n\n    T& top() {\n        return data.back();\n    }\n\n    bool empty() const {\n        return data.empty();\n    }\n\n    size_t size() const {\n        return data.size();\n    }\n};\n\nint main() {\n    int n;\n    std::cin >> n;\n    Stack<int> stk;\n    std::string cmd;\n\n    for (int i = 0; i < n; ++i) {\n        std::cin >> cmd;\n        if (cmd == \"push\") {\n            int x;\n            std::cin >> x;\n            stk.push(x);\n        } else if (cmd == \"pop\") {\n            stk.pop();\n        }\n    }\n\n    std::cout << stk.size() << std::endl;\n    while (!stk.empty()) {\n        std::cout << stk.top() << std::endl;\n        stk.pop();\n    }\n    return 0;\n}\n",
+  "hints": [
+    "类模板定义时在 class 前加上 template<typename T>，类内部用 T 作为泛型类型。",
+    "push 调用 data.push_back(val)，pop 调用 data.pop_back()，top 调用 data.back()。",
+    "empty 和 size 分别委托给 data.empty() 和 data.size()，注意 const 成员函数的声明。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\npush 1\npush 2\npop\npush 3\npush 4\n",
+      "stdout": "3\n4\n3\n1\n"
+    },
+    {
+      "stdin": "3\npush 10\npush 20\npush 30\n",
+      "stdout": "3\n30\n20\n10\n"
+    }
+  ],
+  "expected_lines_range": [30, 60]
+}

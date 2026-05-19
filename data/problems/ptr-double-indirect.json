@@ -1,0 +1,31 @@
+{
+  "id": "ptr-double-indirect",
+  "title": "多级指针 - 通过双重指针修改值",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["double-pointer", "indirection", "pointer-to-pointer"],
+  "manual_anchor": "references#double-pointer",
+  "description_md": "理解**多级间接寻址**：通过 `int**`（指向指针的指针）来修改一个 `int*` 指向的值。\n\n## 场景\n假设我们有一个函数需要「修改调用者传入的指针所指向的值」。如果只传 `int*`，函数内修改的是指针指向的内容，但如果函数还需要改变指针本身指向的地址，就需要 `int**`。\n\n## 任务\n1. 补全 `setValue(int** pp, int newVal)`：通过双重指针修改最终的值\n2. 补全 `main` 中的调用，把 `ptr` 的地址传入\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\n旧值=<n> 新值=<n+100>\n```",
+  "starter_code": "#include <iostream>\n\n// 通过双重指针修改最终值\nvoid setValue(int** pp, int newVal) {\n    // TODO: 通过 pp 修改它所指向的指针所指向的值\n    // 提示：*pp 得到 int*，**pp 得到 int\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int value = n;\n    int* ptr = &value;\n\n    std::cout << \"旧值=\" << *ptr << \" \";\n\n    // TODO: 调用 setValue，传入 &ptr 和 n+100\n\n    std::cout << \"新值=\" << *ptr << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\n// 通过双重指针修改最终值\nvoid setValue(int** pp, int newVal) {\n    **pp = newVal;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int value = n;\n    int* ptr = &value;\n\n    std::cout << \"旧值=\" << *ptr << \" \";\n\n    setValue(&ptr, n + 100);\n\n    std::cout << \"新值=\" << *ptr << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "双重指针 int** pp 中：pp 是指针的地址，*pp 是它指向的那个指针，**pp 是最终指向的 int 值。",
+    "在 setValue 函数内，用 **pp = newVal 即可修改原始 int 变量的值。",
+    "调用 setValue 时，参数传 &ptr（一级指针的地址），第二个参数传 n+100。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n",
+      "stdout": "旧值=42 新值=142\n"
+    },
+    {
+      "stdin": "0\n",
+      "stdout": "旧值=0 新值=100\n"
+    },
+    {
+      "stdin": "-50\n",
+      "stdout": "旧值=-50 新值=50\n"
+    }
+  ],
+  "expected_lines_range": [12, 30]
+}

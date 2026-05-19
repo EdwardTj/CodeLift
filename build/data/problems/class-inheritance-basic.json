@@ -1,0 +1,27 @@
+{
+  "id": "class-inheritance-basic",
+  "title": "基础继承 - Shape/Circle/Rectangle",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["inheritance", "base-class", "derived-class", "override"],
+  "manual_anchor": "classes#inheritance",
+  "description_md": "实现一个简单的几何图形继承体系：基类 `Shape`，派生类 `Circle` 和 `Rectangle`。\n\n## 任务\n1. 基类 `Shape` 有一个 `name` 属性和 `virtual double area() const`\n2. `Circle` 继承 `Shape`，增加 `radius`，重写 `area()` 返回 `PI * r * r`\n3. `Rectangle` 继承 `Shape`，增加 `width, height`，重写 `area()` 返回 `w * h`\n\n## 输入格式\n```\nr\nw h\n```\n\n## 输出格式\n```\nShape: 类型名称\n面积: <value>\n```\n面积保留 2 位小数。",
+  "starter_code": "#include <iostream>\n#include <string>\n#include <iomanip>\n\nconst double PI = 3.14159;\n\nclass Shape {\nprotected:\n    std::string name;\npublic:\n    Shape(const std::string& n) : name(n) {}\n    virtual double area() const = 0;  // 纯虚函数\n    std::string getName() const { return name; }\n};\n\n// TODO: 实现 Circle 类，继承 Shape\nclass Circle : public Shape {\nprivate:\n    double radius;\npublic:\n    Circle(double r) : Shape(\"Circle\"), radius(r) {}\n    double area() const override {\n        // TODO: 返回 PI * radius * radius\n        return PI * radius * radius;\n    }\n};\n\n// TODO: 实现 Rectangle 类，继承 Shape\nclass Rectangle : public Shape {\nprivate:\n    double width, height;\npublic:\n    Rectangle(double w, double h) : Shape(\"Rectangle\"), width(w), height(h) {}\n    double area() const override {\n        // TODO: 返回 width * height\n        return width * height;\n    }\n};\n\nint main() {\n    double r, w, h;\n    std::cin >> r >> w >> h;\n\n    Circle c(r);\n    Rectangle rect(w, h);\n\n    Shape* shapes[2] = { &c, &rect };\n    for (int i = 0; i < 2; ++i) {\n        std::cout << \"Shape: \" << shapes[i]->getName() << std::endl;\n        std::cout << \"面积: \" << std::fixed << std::setprecision(2)\n                  << shapes[i]->area() << std::endl;\n    }\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n#include <iomanip>\n\nconst double PI = 3.14159;\n\nclass Shape {\nprotected:\n    std::string name;\npublic:\n    Shape(const std::string& n) : name(n) {}\n    virtual double area() const = 0;\n    std::string getName() const { return name; }\n};\n\nclass Circle : public Shape {\nprivate:\n    double radius;\npublic:\n    Circle(double r) : Shape(\"Circle\"), radius(r) {}\n    double area() const override {\n        return PI * radius * radius;\n    }\n};\n\nclass Rectangle : public Shape {\nprivate:\n    double width, height;\npublic:\n    Rectangle(double w, double h) : Shape(\"Rectangle\"), width(w), height(h) {}\n    double area() const override {\n        return width * height;\n    }\n};\n\nint main() {\n    double r, w, h;\n    std::cin >> r >> w >> h;\n\n    Circle c(r);\n    Rectangle rect(w, h);\n\n    Shape* shapes[2] = { &c, &rect };\n    for (int i = 0; i < 2; ++i) {\n        std::cout << \"Shape: \" << shapes[i]->getName() << std::endl;\n        std::cout << \"面积: \" << std::fixed << std::setprecision(2)\n                  << shapes[i]->area() << std::endl;\n    }\n    return 0;\n}\n",
+  "hints": [
+    "继承语法：class Circle : public Shape { ... }，使用 public 继承以保持「is-a」关系。",
+    "派生类构造函数通过初始化列表调用基类构造：Circle(double r) : Shape(\"Circle\"), radius(r) {}。",
+    "area() 使用 override 关键字标记重写，基类中声明为 virtual double area() const = 0（纯虚函数）。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "4.0\n5.0 3.0\n",
+      "stdout": "Shape: Circle\n面积: 50.27\nShape: Rectangle\n面积: 15.00\n"
+    },
+    {
+      "stdin": "1.0\n2.0 4.0\n",
+      "stdout": "Shape: Circle\n面积: 3.14\nShape: Rectangle\n面积: 8.00\n"
+    }
+  ],
+  "expected_lines_range": [20, 55]
+}

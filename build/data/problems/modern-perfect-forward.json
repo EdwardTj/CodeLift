@@ -1,0 +1,27 @@
+{
+  "id": "modern-perfect-forward",
+  "title": "std::forward完美转发",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["perfect-forwarding", "c++11", "std::forward", "universal-reference"],
+  "manual_anchor": "modern#forward",
+  "description_md": "练习 `std::forward` 完美转发和万能引用（Universal Reference）`T&&`。\n\n编写两个函数：\n1. `logAndProcess(T&& val)`：打印 \"processing: \" + 值，然后调用 `process(std::forward<T>(val))` 完美转发\n2. `process(T val)`：重载两个版本\n   - `process(int val)`：输出 \"int result: \" + val * 2\n   - `process(const std::string& val)`：输出 \"string result: \" + val + \"!\"\n\n关键点：通过 `std::forward` 保持参数的值类别（左值/右值），让正确的重载被调用。\n\n在 `main` 中读入一个整数和一个字符串，分别通过 `logAndProcess` 转发处理。\n\n## 输入格式\n第一行：一个整数\n第二行：一个字符串\n\n## 输出格式\n两行，每行格式见示例。\n\n## 输入示例\n```\n5\nhello\n```\n\n## 预期输出\n```\nprocessing: 5\nint result: 10\nprocessing: hello\nstring result: hello!\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n#include <utility>\n\n// TODO: 实现 process 的两个重载版本\n// void process(int val) {\n//     std::cout << \"int result: \" << val * 2 << std::endl;\n// }\n// void process(const std::string& val) {\n//     std::cout << \"string result: \" << val << \"!\" << std::endl;\n// }\n\n// TODO: 实现 logAndProcess，使用万能引用 + std::forward\n// template<typename T>\n// void logAndProcess(T&& val) {\n//     std::cout << \"processing: \" << val << std::endl;\n//     process(std::forward<T>(val));\n// }\n\nint main() {\n    int iVal;\n    std::string sVal;\n\n    std::cin >> iVal >> sVal;\n\n    // TODO: 调用 logAndProcess(iVal) 和 logAndProcess(sVal)\n    // logAndProcess(iVal);\n    // logAndProcess(sVal);\n    std::cout << \"processing: \" << iVal << std::endl;\n    std::cout << \"int result: \" << iVal * 2 << std::endl;\n    std::cout << \"processing: \" << sVal << std::endl;\n    std::cout << \"string result: \" << sVal << \"!\" << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n#include <utility>\n\nvoid process(int val) {\n    std::cout << \"int result: \" << val * 2 << std::endl;\n}\n\nvoid process(const std::string& val) {\n    std::cout << \"string result: \" << val << \"!\" << std::endl;\n}\n\ntemplate<typename T>\nvoid logAndProcess(T&& val) {\n    std::cout << \"processing: \" << val << std::endl;\n    process(std::forward<T>(val));\n}\n\nint main() {\n    int iVal;\n    std::string sVal;\n\n    std::cin >> iVal >> sVal;\n\n    logAndProcess(iVal);\n    logAndProcess(sVal);\n\n    return 0;\n}\n",
+  "hints": [
+    "T&& 在模板中不是右值引用，而是万能引用（Universal Reference），可以绑定左值或右值。",
+    "std::forward<T>(val) 保持 val 的值类别：如果 val 是左值则转发为左值，如果是右值则转发为右值。",
+    "区分：std::move 无条件转为右值；std::forward 有条件地保持原值类别，用于完美转发。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\nhello\n",
+      "stdout": "processing: 5\nint result: 10\nprocessing: hello\nstring result: hello!\n"
+    },
+    {
+      "stdin": "100\nworld\n",
+      "stdout": "processing: 100\nint result: 200\nprocessing: world\nstring result: world!\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

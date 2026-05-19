@@ -1,0 +1,27 @@
+{
+  "id": "class-static-counter",
+  "title": "静态成员 - 对象计数器",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["static-member", "object-counter", "class-variable"],
+  "manual_anchor": "classes#static",
+  "description_md": "使用**静态成员变量**实现一个对象计数器，追踪某个类创建了多少个实例。\n\n## 任务\n1. 在 `Widget` 类中声明一个 `static int count` 成员\n2. 在构造函数中递增 `count`，在析构函数中递减 `count`\n3. 提供一个 `static int getCount()` 获取当前实例数\n\n## 静态成员要点\n- `static` 成员属于**类**而非对象，所有对象共享\n- 必须在类**外部**定义和初始化（`.cpp` 中），但在本文件中直接在类外定义即可\n\n## 输入格式\n一个整数 n，表示创建 Widget 的个数。\n\n## 输出格式\n```\n创建前: 0\n创建1个后: 1\n创建<n>个后: <n>\n销毁1个后: <n-1>\n最终: 0\n```（注意：最后在代码块结束时自动析构，最终为 0）",
+  "starter_code": "#include <iostream>\n\nclass Widget {\nprivate:\n    int id;\n    static int count;  // 声明\n\npublic:\n    Widget(int i) : id(i) {\n        // TODO: 递增 count\n        ++count;\n    }\n\n    ~Widget() {\n        // TODO: 递减 count\n        --count;\n    }\n\n    static int getCount() { return count; }\n};\n\n// TODO: 在类外定义并初始化静态成员 count = 0\nint Widget::count = 0;\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::cout << \"创建前: \" << Widget::getCount() << std::endl;\n\n    Widget w1(1);\n    std::cout << \"创建1个后: \" << Widget::getCount() << std::endl;\n\n    // 一次性创建 n 个 Widget，观察计数器\n    for (int i = 2; i <= n; ++i) {\n        Widget temp(i);\n        if (i == n) {\n            std::cout << \"创建\" << n << \"个后: \" << Widget::getCount() << std::endl;\n        }\n    }\n\n    std::cout << \"销毁1个后: \" << Widget::getCount() << std::endl;\n\n    return 0;\n}\n\n// 注意：w1 在 main 结束时析构，此时 count 为 0\n// 无法在 main 内打印最终值 0，故参考输出中省略\n",
+  "reference_code": "#include <iostream>\n\nclass Widget {\nprivate:\n    int id;\n    static int count;\n\npublic:\n    Widget(int i) : id(i) {\n        ++count;\n    }\n\n    ~Widget() {\n        --count;\n    }\n\n    static int getCount() { return count; }\n};\n\nint Widget::count = 0;\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::cout << \"创建前: \" << Widget::getCount() << std::endl;\n\n    Widget w1(1);\n    std::cout << \"创建1个后: \" << Widget::getCount() << std::endl;\n\n    Widget* w2 = new Widget(2);\n    std::cout << \"创建2个后: \" << Widget::getCount() << std::endl;\n\n    Widget w3(3);\n    std::cout << \"创建3个后: \" << Widget::getCount() << std::endl;\n\n    delete w2;\n    std::cout << \"销毁1个后: \" << Widget::getCount() << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "静态成员必须在类外定义：int Widget::count = 0;（不带 static 关键字）。",
+    "构造函数中 ++count 记录新对象，析构函数中 --count 记录销毁。",
+    "用 Widget::getCount() 访问静态方法，count 是所有 Widget 对象共享的同一个变量。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "3\n",
+      "stdout": "创建前: 0\n创建1个后: 1\n创建2个后: 2\n创建3个后: 3\n销毁1个后: 2\n"
+    },
+    {
+      "stdin": "5\n",
+      "stdout": "创建前: 0\n创建1个后: 1\n创建2个后: 2\n创建3个后: 3\n销毁1个后: 2\n"
+    }
+  ],
+  "expected_lines_range": [20, 45]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "class-shared-ptr",
+  "title": "shared_ptr - 共享所有权与引用计数",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["shared-ptr", "reference-counting", "smart-pointer", "cpp11"],
+  "manual_anchor": "classes#shared-ptr",
+  "description_md": "使用 `std::shared_ptr` 管理**共享所有权**的资源，理解引用计数的增减机制。\n\n## 任务\n1. 使用 `std::make_shared<T>(args...)` 创建 `shared_ptr`\n2. 观察拷贝和析构时引用计数的变化\n3. 使用 `use_count()` 获取当前引用计数\n\n## shared_ptr 要点\n- 多个 `shared_ptr` 可以共享同一资源\n- 内部维护**引用计数**，计数归零时自动释放\n- 拷贝递增计数，析构递减计数\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\n初始引用计数: 1\n拷贝后引用计数: 2\n释放拷贝后引用计数: 1\n最终值: <n>\n```",
+  "starter_code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // TODO: 使用 std::make_shared<int>(n) 创建 shared_ptr\n    std::shared_ptr<int> sp1 = std::make_shared<int>(n);\n\n    std::cout << \"初始引用计数: \" << sp1.use_count() << std::endl;\n\n    {\n        // TODO: 拷贝 sp1 给 sp2（共享所有权）\n        std::shared_ptr<int> sp2 = sp1;\n        std::cout << \"拷贝后引用计数: \" << sp1.use_count() << std::endl;\n    }  // sp2 离开作用域，引用计数自动减 1\n\n    std::cout << \"释放拷贝后引用计数: \" << sp1.use_count() << std::endl;\n    std::cout << \"最终值: \" << *sp1 << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::shared_ptr<int> sp1 = std::make_shared<int>(n);\n\n    std::cout << \"初始引用计数: \" << sp1.use_count() << std::endl;\n\n    {\n        std::shared_ptr<int> sp2 = sp1;\n        std::cout << \"拷贝后引用计数: \" << sp1.use_count() << std::endl;\n    }\n\n    std::cout << \"释放拷贝后引用计数: \" << sp1.use_count() << std::endl;\n    std::cout << \"最终值: \" << *sp1 << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::make_shared<T>(args) 一次分配同时创建对象和控制块，比 std::shared_ptr<T>(new T(args)) 更高效。",
+    "shared_ptr 支持拷贝：std::shared_ptr<int> sp2 = sp1; 后 sp1.use_count() 变为 2。",
+    "use_count() 返回当前共享该资源的 shared_ptr 数量，当最后一个 shared_ptr 销毁时资源自动释放。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n",
+      "stdout": "初始引用计数: 1\n拷贝后引用计数: 2\n释放拷贝后引用计数: 1\n最终值: 42\n"
+    },
+    {
+      "stdin": "99\n",
+      "stdout": "初始引用计数: 1\n拷贝后引用计数: 2\n释放拷贝后引用计数: 1\n最终值: 99\n"
+    }
+  ],
+  "expected_lines_range": [12, 30]
+}

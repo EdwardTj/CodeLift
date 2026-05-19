@@ -1,0 +1,27 @@
+{
+  "id": "stl-lambda-algo",
+  "title": "Lambda与STL算法结合 - count_if/remove_if",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["lambda", "stl", "algorithm", "count_if", "remove_if"],
+  "manual_anchor": "stl#lambda-algo",
+  "description_md": "练习将 Lambda 表达式与 STL 算法结合使用。读入 N 个整数存入 vector，完成以下操作：\n\n1. 使用 `std::count_if` + Lambda 统计大于等于 10 的元素个数\n2. 使用 `std::count_if` + Lambda 统计在区间 [low, high] 内的元素个数\n3. 使用 `std::remove_if` + Lambda 删除所有负数，输出剩余元素\n\n## 输入格式\n第一行：整数 N、low、high（区间参数）\n第二行：N 个整数（空格分隔）\n\n## 输出格式\n第一行：大于等于 10 的元素个数\n第二行：在 [low, high] 区间内的元素个数\n第三行：删除负数后所有元素（空格分隔）\n\n## 输入示例\n```\n6 20 50\n15 40 -3 8 25 60\n```\n\n## 预期输出\n```\n4\n2\n15 40 8 25 60\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n, low, high;\n    std::cin >> n >> low >> high;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // TODO: 使用 std::count_if 统计 >= 10 的元素个数\n    // int cnt1 = std::count_if(vec.begin(), vec.end(), [](int x){ return x >= 10; });\n    // std::cout << cnt1 << std::endl;\n    int cnt1 = 0;\n    for (int x : vec) if (x >= 10) ++cnt1; // 占位，需改为 count_if\n    std::cout << cnt1 << std::endl;\n\n    // TODO: 使用 std::count_if 统计在 [low, high] 区间内的元素个数\n    // int cnt2 = std::count_if(vec.begin(), vec.end(), [low, high](int x){ return x >= low && x <= high; });\n    // std::cout << cnt2 << std::endl;\n    int cnt2 = 0;\n    for (int x : vec) if (x >= low && x <= high) ++cnt2; // 占位，需改为 count_if\n    std::cout << cnt2 << std::endl;\n\n    // TODO: 使用 remove_if 删除所有负数（< 0）\n    // vec.erase(std::remove_if(vec.begin(), vec.end(), [](int x){ return x < 0; }), vec.end());\n    // 输出剩余元素\n\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n, low, high;\n    std::cin >> n >> low >> high;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // 统计 >= 10 的个数\n    int cnt1 = std::count_if(vec.begin(), vec.end(),\n                             [](int x) { return x >= 10; });\n    std::cout << cnt1 << std::endl;\n\n    // 统计在 [low, high] 内的个数\n    int cnt2 = std::count_if(vec.begin(), vec.end(),\n                             [low, high](int x) { return x >= low && x <= high; });\n    std::cout << cnt2 << std::endl;\n\n    // 删除所有负数\n    vec.erase(std::remove_if(vec.begin(), vec.end(),\n                             [](int x) { return x < 0; }),\n              vec.end());\n\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::count_if 接受两个迭代器和一个可调用对象（Lambda），返回满足条件的元素个数。",
+    "需要捕获外部变量时，在 Lambda 的 [] 中列出：如 [low, high] 表示按值捕获 low 和 high。",
+    "std::remove_if 将不满足条件的元素移到前面，配合 vec.erase 实现真正删除。负数条件：return x < 0。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "6 20 50\n15 40 -3 8 25 60\n",
+      "stdout": "4\n2\n15 40 8 25 60\n"
+    },
+    {
+      "stdin": "4 10 30\n5 10 20 35\n",
+      "stdout": "2\n2\n5 10 20 35\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

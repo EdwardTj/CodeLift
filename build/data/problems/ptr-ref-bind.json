@@ -1,0 +1,27 @@
+{
+  "id": "ptr-ref-bind",
+  "title": "左值引用与右值引用绑定规则",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["lvalue", "rvalue", "reference-binding", "cpp11"],
+  "manual_anchor": "references#lvalue-ref",
+  "description_md": "理解 C++ 中**左值引用 `T&`** 与**右值引用 `T&&`** 的绑定规则。\n\n## 核心规则\n- `T&` 只能绑定到左值（有名字、可取地址的对象）\n- `const T&` 可以绑定到左值和右值（万能引用）\n- `T&&` 只能绑定到右值（临时对象、字面量、`std::move` 结果）\n\n## 任务\n阅读代码，补全三个重载函数 `describe`，使它们分别匹配：\n1. 左值引用 `int&`\n2. const 左值引用 `const int&`\n3. 右值引用 `int&&`\n\n补全后，`main` 中的四个调用应输出对应的类别。\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\n左值引用\nconst左值引用\n右值引用\nconst左值引用\n值=<n>\n```",
+  "starter_code": "#include <iostream>\n#include <utility>\n\n// 重载1：绑定到左值引用\nvoid describe(/* TODO: 参数类型为 int& */ int& x) {\n    std::cout << \"左值引用\" << std::endl;\n}\n\n// 重载2：绑定到 const 左值引用（可接受右值）\nvoid describe(/* TODO: 参数类型为 const int& */ const int& x) {\n    std::cout << \"const左值引用\" << std::endl;\n}\n\n// 重载3：绑定到右值引用\nvoid describe(/* TODO: 参数类型为 int&& */ int&& x) {\n    std::cout << \"右值引用\" << std::endl;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int a = n;             // a 是左值\n    const int b = n;       // b 是 const 左值\n\n    describe(a);           // 应输出：左值引用\n    describe(b);           // 应输出：const左值引用\n    describe(100);         // 应输出：右值引用\n    describe(std::move(a));// 应输出：右值引用\n\n    std::cout << \"值=\" << n << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <utility>\n\n// 重载1：绑定到左值引用\nvoid describe(int& x) {\n    std::cout << \"左值引用\" << std::endl;\n}\n\n// 重载2：绑定到 const 左值引用（可接受右值）\nvoid describe(const int& x) {\n    std::cout << \"const左值引用\" << std::endl;\n}\n\n// 重载3：绑定到右值引用\nvoid describe(int&& x) {\n    std::cout << \"右值引用\" << std::endl;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int a = n;\n    const int b = n;\n\n    describe(a);\n    describe(b);\n    describe(100);\n    describe(std::move(a));\n\n    std::cout << \"值=\" << n << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "左值引用用 int& 声明，const 左值引用用 const int& 声明，右值引用用 int&& 声明。",
+    "注意重载2中，b 是 const int 类型，int& 无法绑定到 const 对象，所以会匹配 const int&。",
+    "三个重载的参数类型依次为：int&、const int&、int&&；describe(a) 匹配 int&，describe(b) 匹配 const int&，describe(100) 和 describe(std::move(a)) 匹配 int&&。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n",
+      "stdout": "左值引用\nconst左值引用\n右值引用\n右值引用\n值=42\n"
+    },
+    {
+      "stdin": "7\n",
+      "stdout": "左值引用\nconst左值引用\n右值引用\n右值引用\n值=7\n"
+    }
+  ],
+  "expected_lines_range": [15, 40]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "modern-if-constexpr",
+  "title": "if constexpr - 编译期分支",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["if-constexpr", "c++17", "compile-time", "template"],
+  "manual_anchor": "modern#if-constexpr",
+  "description_md": "练习 C++17 的 `if constexpr` 特性，它允许在编译期根据类型进行条件分支。\n\n编写一个函数模板 `printTypeInfo`，接受任意类型参数，使用 `if constexpr` 判断类型并输出：\n- 如果是整数类型（`std::is_integral_v<T>`）：输出 \"integer: \" + 值\n- 如果是浮点类型（`std::is_floating_point_v<T>`）：输出 \"float: \" + 值（保留 2 位小数）\n- 如果是 `std::string` 类型：输出 \"string: \" + 值\n- 其他类型：输出 \"unknown\"\n\n在 `main` 中读入 1 个整数、1 个浮点数、1 个字符串，分别调用 `printTypeInfo`。\n\n## 输入格式\n第一行：一个整数\n第二行：一个浮点数\n第三行：一个字符串\n\n## 输出格式\n三行，每行对应一个输入的类型信息。\n\n## 输入示例\n```\n42\n3.14\nhello\n```\n\n## 预期输出\n```\ninteger: 42\nfloat: 3.14\nstring: hello\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n#include <type_traits>\n#include <iomanip>\n\n// TODO: 实现 printTypeInfo 函数模板\n// 使用 if constexpr 判断类型并输出对应格式\n// template<typename T>\n// void printTypeInfo(const T& val) {\n//     if constexpr (std::is_integral_v<T>) {\n//         std::cout << \"integer: \" << val << std::endl;\n//     } else if constexpr (std::is_floating_point_v<T>) {\n//         std::cout << std::fixed << std::setprecision(2);\n//         std::cout << \"float: \" << val << std::endl;\n//     } else if constexpr (std::is_same_v<T, std::string>) {\n//         std::cout << \"string: \" << val << std::endl;\n//     } else {\n//         std::cout << \"unknown\" << std::endl;\n//     }\n// }\n\nint main() {\n    int iVal;\n    double dVal;\n    std::string sVal;\n\n    std::cin >> iVal >> dVal >> sVal;\n\n    // TODO: 分别调用 printTypeInfo(iVal), printTypeInfo(dVal), printTypeInfo(sVal)\n    // printTypeInfo(iVal);\n    // printTypeInfo(dVal);\n    // printTypeInfo(sVal);\n    std::cout << \"integer: \" << iVal << std::endl;\n    std::cout << \"float: \" << dVal << std::endl;\n    std::cout << \"string: \" << sVal << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n#include <type_traits>\n#include <iomanip>\n\ntemplate<typename T>\nvoid printTypeInfo(const T& val) {\n    if constexpr (std::is_integral_v<T>) {\n        std::cout << \"integer: \" << val << std::endl;\n    } else if constexpr (std::is_floating_point_v<T>) {\n        std::cout << std::fixed << std::setprecision(2);\n        std::cout << \"float: \" << val << std::endl;\n    } else if constexpr (std::is_same_v<T, std::string>) {\n        std::cout << \"string: \" << val << std::endl;\n    } else {\n        std::cout << \"unknown\" << std::endl;\n    }\n}\n\nint main() {\n    int iVal;\n    double dVal;\n    std::string sVal;\n\n    std::cin >> iVal >> dVal >> sVal;\n\n    printTypeInfo(iVal);\n    printTypeInfo(dVal);\n    printTypeInfo(sVal);\n\n    return 0;\n}\n",
+  "hints": [
+    "if constexpr 在编译期求值条件，不满足的分支不会被实例化，从而避免编译错误。",
+    "类型判断使用 <type_traits>：std::is_integral_v<T>（整数）、std::is_floating_point_v<T>（浮点）、std::is_same_v<T, std::string>。",
+    "注意浮点数输出格式：使用 std::fixed 和 std::setprecision(2) 保留两位小数。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n3.14\nhello\n",
+      "stdout": "integer: 42\nfloat: 3.14\nstring: hello\n"
+    },
+    {
+      "stdin": "-7\n2.5\nworld\n",
+      "stdout": "integer: -7\nfloat: 2.50\nstring: world\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

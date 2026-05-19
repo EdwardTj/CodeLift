@@ -1,0 +1,27 @@
+{
+  "id": "class-unique-ptr",
+  "title": "unique_ptr - 独享所有权管理",
+  "topic": "类与对象",
+  "difficulty": "medium",
+  "tags": ["unique-ptr", "smart-pointer", "ownership", "cpp11"],
+  "manual_anchor": "classes#smart-ptr",
+  "description_md": "使用 `std::unique_ptr` 管理动态资源，理解**独占所有权**语义：同一时刻只有一个 `unique_ptr` 拥有资源。\n\n## 任务\n1. 使用 `std::make_unique<T>(args...)` 创建 `unique_ptr`\n2. 通过 `std::move` 转移所有权\n3. 补全代码中的 TODO 部分\n\n## unique_ptr 要点\n- 不可拷贝，只能移动\n- 离开作用域自动 `delete`\n- 零开销：大小等同于裸指针\n\n## 输入格式\n一个整数 n。\n\n## 输出格式\n```\n原始值: <n>\n转移后值: <n>\n原始指针已空: true\n```",
+  "starter_code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // TODO: 使用 std::make_unique<int>(n) 创建 unique_ptr\n    std::unique_ptr<int> p1 = std::make_unique<int>(n);\n\n    std::cout << \"原始值: \" << *p1 << std::endl;\n\n    // TODO: 使用 std::move 将 p1 所有权转移给 p2\n    std::unique_ptr<int> p2 = std::move(p1);\n\n    std::cout << \"转移后值: \" << *p2 << std::endl;\n\n    // TODO: 检查 p1 是否为空（p1.get() == nullptr）\n    std::cout << \"原始指针已空: \"\n              << (p1 == nullptr ? \"true\" : \"false\") << std::endl;\n\n    // p2 离开作用域自动释放内存\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    std::unique_ptr<int> p1 = std::make_unique<int>(n);\n\n    std::cout << \"原始值: \" << *p1 << std::endl;\n\n    std::unique_ptr<int> p2 = std::move(p1);\n\n    std::cout << \"转移后值: \" << *p2 << std::endl;\n\n    std::cout << \"原始指针已空: \"\n              << (p1 == nullptr ? \"true\" : \"false\") << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::make_unique<T>(args) 是创建 unique_ptr 的推荐方式（C++14），避免了直接 new。",
+    "所有权转移只能通过 std::move：std::unique_ptr<int> p2 = std::move(p1); 之后 p1 变为 nullptr。",
+    "检查 unique_ptr 是否为空：直接用 if (p) 或 p == nullptr，也可以 p.get() == nullptr。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n",
+      "stdout": "原始值: 42\n转移后值: 42\n原始指针已空: true\n"
+    },
+    {
+      "stdin": "100\n",
+      "stdout": "原始值: 100\n转移后值: 100\n原始指针已空: true\n"
+    }
+  ],
+  "expected_lines_range": [12, 30]
+}

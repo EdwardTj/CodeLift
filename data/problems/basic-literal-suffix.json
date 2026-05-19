@@ -1,0 +1,27 @@
+{
+  "id": "basic-literal-suffix",
+  "title": "字面量后缀练习",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["literal", "suffix", "cpp11"],
+  "manual_anchor": "basics#literal-suffix",
+  "description_md": "练习 C++ 字面量后缀（literal suffix），理解不同类型的字面量如何被编译器解释。\n\n请完成以下任务：\n\n1. 用 `auto` 声明变量，使用不同后缀，观察 sizeof 的差异：\n   - `auto a = 42;` —— 默认 int\n   - `auto b = 42u;` —— unsigned int\n   - `auto c = 42L;` —— long\n   - `auto d = 42ull;` —— unsigned long long\n   - `auto e = 3.14;` —— 默认 double\n   - `auto f = 3.14f;` —— float\n2. 输出以上每个变量的 sizeof。\n\n## 预期输出（64位平台参考）\n```\n4\n4\n8\n8\n8\n4\n```",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 使用 auto 和不同后缀声明变量\n    auto a = 42;       // int\n    auto b = 42u;      // unsigned int\n    auto c = 42L;      // long\n    auto d = 42ull;    // unsigned long long\n    auto e = 3.14;     // double\n    auto f = 3.14f;    // float\n\n    // TODO: 依次输出 a, b, c, d, e, f 的 sizeof\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 使用 auto 和不同后缀声明变量\n    auto a = 42;       // int\n    auto b = 42u;      // unsigned int\n    auto c = 42L;      // long\n    auto d = 42ull;    // unsigned long long\n    auto e = 3.14;     // double\n    auto f = 3.14f;    // float\n\n    // 依次输出 sizeof\n    std::cout << sizeof(a) << std::endl;\n    std::cout << sizeof(b) << std::endl;\n    std::cout << sizeof(c) << std::endl;\n    std::cout << sizeof(d) << std::endl;\n    std::cout << sizeof(e) << std::endl;\n    std::cout << sizeof(f) << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "C++ 整数后缀：u/U 表示 unsigned，l/L 表示 long，ll/LL 表示 long long，可组合使用如 ull。",
+    "C++ 浮点后缀：f/F 表示 float，l/L 表示 long double。不带后缀的小数默认为 double。",
+    "在 64 位 Windows/Linux 上，int=4, long=8, long long=8, float=4, double=8。unsigned 不改变大小。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "4\n4\n8\n8\n8\n4\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "4\n4\n8\n8\n8\n4\n"
+    }
+  ],
+  "expected_lines_range": [10, 25]
+}

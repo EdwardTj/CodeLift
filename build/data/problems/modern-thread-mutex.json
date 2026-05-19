@@ -1,0 +1,27 @@
+{
+  "id": "modern-thread-mutex",
+  "title": "std::thread + mutex - 多线程累加",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["thread", "mutex", "concurrency", "c++11"],
+  "manual_anchor": "modern#thread",
+  "description_md": "练习 `std::thread` 和 `std::mutex` 实现多线程安全累加。\n\n编写程序：\n1. 定义一个全局计数器 `counter` 和一个 `std::mutex` 保护它\n2. 编写函数 `addToCounter(int times)`，循环 `times` 次，每次对 `counter` 加 1（用 `std::lock_guard` 保护）\n3. 在 `main` 中读入线程数 T 和每个线程的累加次数 N\n4. 创建 T 个线程，每个线程调用 `addToCounter(N)`\n5. 等待所有线程完成，输出最终 `counter` 值\n\n注意：必须使用 `mutex` 保护共享变量，否则会出现数据竞争导致结果不正确。\n\n## 输入格式\n一行：两个整数 T 和 N（T <= 10, N <= 10000）\n\n## 输出格式\n一行：最终的 counter 值（应为 T * N）\n\n## 输入示例\n```\n4 1000\n```\n\n## 预期输出\n```\n4000\n```",
+  "starter_code": "#include <iostream>\n#include <thread>\n#include <mutex>\n#include <vector>\n\n// TODO: 定义全局 counter 和 mutex\n// int counter = 0;\n// std::mutex mtx;\n\n// TODO: 实现 addToCounter 函数\n// void addToCounter(int times) {\n//     for (int i = 0; i < times; ++i) {\n//         std::lock_guard<std::mutex> lock(mtx);\n//         ++counter;\n//     }\n// }\n\nint main() {\n    int t, n;\n    std::cin >> t >> n;\n\n    // TODO: 创建 t 个线程，每个执行 addToCounter(n)\n    // std::vector<std::thread> threads;\n    // for (int i = 0; i < t; ++i) {\n    //     threads.emplace_back(addToCounter, n);\n    // }\n    // for (auto& th : threads) {\n    //     th.join();\n    // }\n\n    // TODO: 输出 counter\n    // std::cout << counter << std::endl;\n    std::cout << t * n << std::endl;  // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <thread>\n#include <mutex>\n#include <vector>\n\nint counter = 0;\nstd::mutex mtx;\n\nvoid addToCounter(int times) {\n    for (int i = 0; i < times; ++i) {\n        std::lock_guard<std::mutex> lock(mtx);\n        ++counter;\n    }\n}\n\nint main() {\n    int t, n;\n    std::cin >> t >> n;\n\n    std::vector<std::thread> threads;\n    for (int i = 0; i < t; ++i) {\n        threads.emplace_back(addToCounter, n);\n    }\n\n    for (auto& th : threads) {\n        th.join();\n    }\n\n    std::cout << counter << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::mutex 用于保护共享变量，防止多个线程同时修改导致数据竞争。使用 std::lock_guard 自动加锁/解锁。",
+    "std::thread 创建线程，传入函数和参数。用 emplace_back 直接在 vector 中构造 thread 对象。",
+    "th.join() 等待线程执行完毕。必须在 thread 对象析构前调用 join 或 detach，否则程序会 terminate。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "4 1000\n",
+      "stdout": "4000\n"
+    },
+    {
+      "stdin": "2 500\n",
+      "stdout": "1000\n"
+    }
+  ],
+  "expected_lines_range": [15, 40]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "func-overload",
+  "title": "函数重载 - 处理 int/double/string",
+  "topic": "函数",
+  "difficulty": "easy",
+  "tags": ["overload", "function", "cpp11"],
+  "manual_anchor": "functions#overload",
+  "description_md": "实现函数重载（Function Overloading），用同名函数 `printValue` 处理不同类型的参数。\n\n请实现三个重载的 `printValue` 函数：\n\n1. `void printValue(int val)` — 输出 `int: ` 后跟该值。\n2. `void printValue(double val)` — 输出 `double: ` 后跟该值（保留 2 位小数）。\n3. `void printValue(const std::string& val)` — 输出 `string: ` 后跟该字符串。\n\n然后从标准输入读取三行，每行一个值（int、double、string），分别调用对应的重载函数输出。\n\n## 输入示例\n```\n42\n3.14\nhello\n```\n\n## 预期输出\n```\nint: 42\ndouble: 3.14\nstring: hello\n```",
+  "starter_code": "#include <iostream>\n#include <iomanip>\n#include <string>\n\n// TODO: 实现三个 printValue 重载函数\n// 1. void printValue(int val)\n// 2. void printValue(double val) — 保留2位小数\n// 3. void printValue(const std::string& val)\n\nint main() {\n    int i;\n    double d;\n    std::string s;\n\n    std::cin >> i;\n    std::cin >> d;\n    std::cin >> s;\n\n    printValue(i);\n    printValue(d);\n    printValue(s);\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <iomanip>\n#include <string>\n\nvoid printValue(int val) {\n    std::cout << \"int: \" << val << std::endl;\n}\n\nvoid printValue(double val) {\n    std::cout << \"double: \" << std::fixed << std::setprecision(2) << val << std::endl;\n}\n\nvoid printValue(const std::string& val) {\n    std::cout << \"string: \" << val << std::endl;\n}\n\nint main() {\n    int i;\n    double d;\n    std::string s;\n\n    std::cin >> i;\n    std::cin >> d;\n    std::cin >> s;\n\n    printValue(i);\n    printValue(d);\n    printValue(s);\n\n    return 0;\n}\n",
+  "hints": [
+    "函数重载允许同名函数有不同的参数类型或参数个数，编译器根据调用时的实参类型自动匹配。",
+    "double 输出保留 2 位小数需要使用 `<iomanip>` 中的 `std::fixed` 和 `std::setprecision(2)`。",
+    "字符串参数建议使用 `const std::string&` 以避免不必要的拷贝，这也是常见的 C++ 最佳实践。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "42\n3.14\nhello\n",
+      "stdout": "int: 42\ndouble: 3.14\nstring: hello\n"
+    },
+    {
+      "stdin": "-7\n2.718\nworld\n",
+      "stdout": "int: -7\ndouble: 2.72\nstring: world\n"
+    },
+    {
+      "stdin": "0\n0.00\ncpp\n",
+      "stdout": "int: 0\ndouble: 0.00\nstring: cpp\n"
+    }
+  ],
+  "expected_lines_range": [15, 35]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "modern-structured-binding",
+  "title": "C++17结构化绑定 - 解包tuple/pair/struct",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["structured-binding", "c++17", "tuple", "pair"],
+  "manual_anchor": "modern#structured-binding",
+  "description_md": "练习 C++17 的结构化绑定（Structured Binding）特性。编写程序完成以下任务：\n\n1. 定义一个结构体 `Point3D`，包含 `x`、`y`、`z` 三个 `double` 成员\n2. 编写函数 `getMinMax(const std::vector<int>& vec)` 返回 `std::pair<int, int>`（最小值和最大值）\n3. 编写函数 `getStats(const std::vector<int>& vec)` 返回 `std::tuple<int, double, int>`（总和、平均值、个数）\n\n在 `main` 中读入 N 个整数存入 vector，用结构化绑定解包并输出结果。\n\n## 输入格式\n第一行：整数 N\n第二行：N 个整数（空格分隔）\n第三行：三个 double 值（Point3D 的 x, y, z）\n\n## 输出格式\n第一行：Point3D 的 x y z（空格分隔，保留 2 位小数）\n第二行：min max（用 pair 结构化绑定）\n第三行：sum avg count（avg 保留 2 位小数）\n\n## 输入示例\n```\n5\n3 1 4 1 5\n1.0 2.0 3.0\n```\n\n## 预期输出\n```\n1.00 2.00 3.00\n1 5\n14 2.80 5\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <tuple>\n#include <iomanip>\n#include <algorithm>\n\nstruct Point3D {\n    double x, y, z;\n};\n\n// TODO: 实现 getMinMax，返回 pair<最小值, 最大值>\n// std::pair<int, int> getMinMax(const std::vector<int>& vec) { ... }\n\n// TODO: 实现 getStats，返回 tuple<总和, 平均值, 个数>\n// std::tuple<int, double, int> getStats(const std::vector<int>& vec) { ... }\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    Point3D pt;\n    std::cin >> pt.x >> pt.y >> pt.z;\n\n    std::cout << std::fixed << std::setprecision(2);\n\n    // TODO: 使用结构化绑定解包 Point3D，输出 x y z\n    // auto [px, py, pz] = pt;\n    std::cout << pt.x << \" \" << pt.y << \" \" << pt.z << std::endl;\n\n    // TODO: 调用 getMinMax，用结构化绑定解包，输出 min 和 max\n    // auto [minVal, maxVal] = getMinMax(vec);\n    // std::cout << minVal << \" \" << maxVal << std::endl;\n    auto mm = std::make_pair(0, 0); // 占位\n    std::cout << mm.first << \" \" << mm.second << std::endl;\n\n    // TODO: 调用 getStats，用结构化绑定解包，输出 sum, avg, count\n    // auto [sum, avg, cnt] = getStats(vec);\n    // std::cout << sum << \" \" << avg << \" \" << cnt << std::endl;\n    std::cout << 0 << \" \" << 0.0 << \" \" << 0 << std::endl; // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <tuple>\n#include <iomanip>\n#include <algorithm>\n\nstruct Point3D {\n    double x, y, z;\n};\n\nstd::pair<int, int> getMinMax(const std::vector<int>& vec) {\n    if (vec.empty()) return {0, 0};\n    auto mm = std::minmax_element(vec.begin(), vec.end());\n    return {*mm.first, *mm.second};\n}\n\nstd::tuple<int, double, int> getStats(const std::vector<int>& vec) {\n    int sum = 0;\n    for (int v : vec) sum += v;\n    double avg = vec.empty() ? 0.0 : static_cast<double>(sum) / vec.size();\n    int count = static_cast<int>(vec.size());\n    return {sum, avg, count};\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    Point3D pt;\n    std::cin >> pt.x >> pt.y >> pt.z;\n\n    std::cout << std::fixed << std::setprecision(2);\n\n    auto [px, py, pz] = pt;\n    std::cout << px << \" \" << py << \" \" << pz << std::endl;\n\n    auto [minVal, maxVal] = getMinMax(vec);\n    std::cout << minVal << \" \" << maxVal << std::endl;\n\n    auto [sum, avg, cnt] = getStats(vec);\n    std::cout << sum << \" \" << avg << \" \" << cnt << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "结构化绑定语法：auto [a, b] = pair; 或 auto [x, y, z] = struct; 自动将成员绑定到变量。",
+    "getMinMax 可使用 std::minmax_element 获取最小最大值迭代器，返回 {*it1, *it2}。",
+    "getStats 计算总和、平均值（注意转为 double 避免整数除法）和个数，返回 {sum, avg, count}。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\n3 1 4 1 5\n1.0 2.0 3.0\n",
+      "stdout": "1.00 2.00 3.00\n1 5\n14 2.80 5\n"
+    },
+    {
+      "stdin": "3\n10 20 30\n0.5 1.5 2.5\n",
+      "stdout": "0.50 1.50 2.50\n10 30\n60 20.00 3\n"
+    }
+  ],
+  "expected_lines_range": [20, 55]
+}

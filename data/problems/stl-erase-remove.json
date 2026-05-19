@@ -1,0 +1,27 @@
+{
+  "id": "stl-erase-remove",
+  "title": "erase-remove惯用法",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["erase-remove", "stl", "idiom", "algorithm"],
+  "manual_anchor": "stl#erase-remove",
+  "description_md": "练习经典的 C++ 惯用法：**Erase-Remove Idiom**，用于从容器中删除满足特定条件的元素。\n\n读入 N 个整数存入 `std::vector<int>`，然后完成以下操作：\n1. 删除所有值为 0 的元素（使用 `std::remove` + `erase`）\n2. 输出剩余元素个数及所有剩余元素\n3. 删除所有偶数元素（使用 `std::remove_if` + `erase`）\n4. 输出最终元素个数及所有剩余元素\n\n## 输入格式\n第一行：整数 N\n第二行：N 个整数（空格分隔）\n\n## 输出格式\n第一行：删除 0 后剩余元素个数\n第二行：删除 0 后所有元素（空格分隔）\n第三行：再删除偶数后剩余元素个数\n第四行：最终所有元素（空格分隔）\n\n## 输入示例\n```\n6\n0 1 2 0 3 4\n```\n\n## 预期输出\n```\n4\n1 2 3 4\n2\n1 3\n```",
+  "starter_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // TODO: 使用 erase-remove 惯用法删除所有值为 0 的元素\n    // vec.erase(std::remove(vec.begin(), vec.end(), 0), vec.end());\n    // 然后输出 vec.size() 和所有元素\n\n    std::cout << vec.size() << std::endl;\n    for (size_t i = 0; i < vec.size(); ++i) {\n        // TODO: 输出元素（空格分隔）\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    // TODO: 使用 erase-remove_if 惯用法删除所有偶数元素\n    // vec.erase(std::remove_if(vec.begin(), vec.end(), [](int x){ return x % 2 == 0; }), vec.end());\n    // 然后输出 vec.size() 和所有元素\n\n    std::cout << vec.size() << std::endl;\n    for (size_t i = 0; i < vec.size(); ++i) {\n        // TODO: 输出元素（空格分隔）\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    // 删除所有值为 0 的元素\n    vec.erase(std::remove(vec.begin(), vec.end(), 0), vec.end());\n\n    std::cout << vec.size() << std::endl;\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    // 删除所有偶数元素\n    vec.erase(std::remove_if(vec.begin(), vec.end(),\n                             [](int x) { return x % 2 == 0; }),\n              vec.end());\n\n    std::cout << vec.size() << std::endl;\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (i > 0) std::cout << \" \";\n        std::cout << vec[i];\n    }\n    std::cout << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "std::remove 将不等于目标值的元素移到前面，返回新的逻辑末尾迭代器，再用 vec.erase 真正删除。",
+    "语法：vec.erase(std::remove(vec.begin(), vec.end(), 0), vec.end())。",
+    "std::remove_if 类似，第三个参数是判断条件 lambda，如 [](int x){ return x % 2 == 0; } 匹配偶数。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "6\n0 1 2 0 3 4\n",
+      "stdout": "4\n1 2 3 4\n2\n1 3\n"
+    },
+    {
+      "stdin": "5\n0 0 0 0 0\n",
+      "stdout": "0\n\n0\n\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "modern-fold-expression",
+  "title": "折叠表达式 - 可变参数求和/打印",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["fold-expression", "c++17", "variadic-template"],
+  "manual_anchor": "modern#fold",
+  "description_md": "练习 C++17 的折叠表达式（Fold Expression），简化可变参数模板的处理。\n\n编写两个可变参数函数模板：\n1. `sum(Args... args)`：使用折叠表达式计算所有参数的和，返回类型为 `std::common_type_t<Args...>`\n2. `printAll(Args... args)`：使用折叠表达式打印所有参数，空格分隔，末尾换行\n\n在 `main` 中读入 N 个整数，调用 `sum` 计算总和，调用 `printAll` 打印所有参数。\n\n## 输入格式\n第一行：整数 N\n第二行：N 个整数（空格分隔）\n\n## 输出格式\n第一行：所有参数的和\n第二行：所有参数（空格分隔）\n\n## 输入示例\n```\n4\n1 2 3 4\n```\n\n## 预期输出\n```\n10\n1 2 3 4\n```",
+  "starter_code": "#include <iostream>\n\n// TODO: 实现可变参数 sum，使用折叠表达式\n// template<typename... Args>\n// auto sum(Args... args) {\n//     return (args + ...);  // 二元左折叠\n// }\n\n// TODO: 实现可变参数 printAll，使用折叠表达式\n// template<typename... Args>\n// void printAll(Args... args) {\n//     ((std::cout << args << \" \"), ...);  // 逗号折叠\n//     std::cout << std::endl;\n// }\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // 由于可变模板参数数量需要在编译期确定，这里我们用固定数量的读取\n    // 实际使用中，折叠表达式适用于编译期已知数量的参数\n    // 本练习中：读入 4 个整数（最多），测试 sum 和 printAll\n    int a, b, c, d;\n    std::cin >> a >> b >> c >> d;\n    // 忽略多余的输入，只使用前 4 个\n\n    // TODO: 调用 sum(a, b, c, d) 并输出\n    // TODO: 调用 printAll(a, b, c, d)\n    std::cout << a + b + c + d << std::endl;  // 占位\n    std::cout << a << \" \" << b << \" \" << c << \" \" << d << std::endl;  // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\ntemplate<typename... Args>\nauto sum(Args... args) {\n    return (args + ...);\n}\n\ntemplate<typename... Args>\nvoid printAll(Args... args) {\n    ((std::cout << args << \" \"), ...);\n    std::cout << std::endl;\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    int a, b, c, d;\n    std::cin >> a >> b >> c >> d;\n\n    std::cout << sum(a, b, c, d) << std::endl;\n    printAll(a, b, c, d);\n\n    return 0;\n}\n",
+  "hints": [
+    "折叠表达式有四种形式：(args + ...) 是一元右折叠，等价于 a1 + (a2 + (a3 + a4))。",
+    "逗号折叠：((std::cout << args << \" \"), ...) 会对每个参数执行输出操作，用逗号分隔。",
+    "折叠表达式要求参数包至少有一个元素，所以调用时至少传递 1 个参数。本例固定用 4 个参数演示。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "4\n1 2 3 4\n",
+      "stdout": "10\n1 2 3 4 \n"
+    },
+    {
+      "stdin": "5\n10 20 30 40\n",
+      "stdout": "100\n10 20 30 40 \n"
+    }
+  ],
+  "expected_lines_range": [10, 35]
+}

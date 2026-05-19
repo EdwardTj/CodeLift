@@ -1,0 +1,31 @@
+{
+  "id": "ptr-array-decode",
+  "title": "指针算术 - 用指针遍历数组求和求均值",
+  "topic": "指针与引用",
+  "difficulty": "medium",
+  "tags": ["pointer-arithmetic", "array", "iteration"],
+  "manual_anchor": "references#pointer-arithmetic",
+  "description_md": "不使用下标 `[]`，**只用指针算术**完成对数组的遍历，计算总和与平均值。\n\n## 任务\n1. 读入整数 N 表示元素个数，再读入 N 个整数存入数组\n2. 使用指针遍历数组（`p++` 移动），计算总和\n3. 输出总和与平均值（保留 2 位小数）\n\n## 指针算术要点\n- `arr` 等价于 `&arr[0]`，即首元素地址\n- `p++` 将指针移动到下一个元素（步长 = `sizeof(element_type)`）\n- `p < arr + N` 判断是否越界\n\n## 输入格式\n```\nN\na1 a2 ... aN\n```\n\n## 输出格式\n```\nSum=<sum> Avg=<avg>\n```\n其中 Avg 保留两位小数。",
+  "starter_code": "#include <iostream>\n#include <iomanip>\n\nint main() {\n    int N;\n    std::cin >> N;\n\n    int arr[100];\n    for (int i = 0; i < N; ++i) {\n        std::cin >> arr[i];\n    }\n\n    // TODO: 使用指针遍历 arr[0..N-1] 计算总和\n    // 提示：int* p = arr;  while (p < arr + N) { ... p++; }\n    int sum = 0;\n    // --- 在此补全指针遍历代码 ---\n\n\n    // --- 结束 ---\n\n    double avg = static_cast<double>(sum) / N;\n    std::cout << \"Sum=\" << sum << \" Avg=\"\n              << std::fixed << std::setprecision(2) << avg << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <iomanip>\n\nint main() {\n    int N;\n    std::cin >> N;\n\n    int arr[100];\n    for (int i = 0; i < N; ++i) {\n        std::cin >> arr[i];\n    }\n\n    int sum = 0;\n    for (int* p = arr; p < arr + N; ++p) {\n        sum += *p;\n    }\n\n    double avg = static_cast<double>(sum) / N;\n    std::cout << \"Sum=\" << sum << \" Avg=\"\n              << std::fixed << std::setprecision(2) << avg << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "用 int* p = arr 获取数组首地址，用 p < arr + N 作为循环条件判断是否到达数组末尾。",
+    "每次循环通过 *p 取出当前元素值累加到 sum，然后 ++p 移动到下一个元素。",
+    "完整代码：for (int* p = arr; p < arr + N; ++p) { sum += *p; }"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5\n1 2 3 4 5\n",
+      "stdout": "Sum=15 Avg=3.00\n"
+    },
+    {
+      "stdin": "3\n10 20 30\n",
+      "stdout": "Sum=60 Avg=20.00\n"
+    },
+    {
+      "stdin": "4\n7 8 9 10\n",
+      "stdout": "Sum=34 Avg=8.50\n"
+    }
+  ],
+  "expected_lines_range": [15, 35]
+}

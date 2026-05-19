@@ -1,0 +1,27 @@
+{
+  "id": "basic-decltype",
+  "title": "decltype 类型推导",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["decltype", "type-deduction", "cpp11"],
+  "manual_anchor": "basics#decltype",
+  "description_md": "练习 `decltype` 关键字，它用于查询表达式的类型而不实际执行表达式。\n\n请完成以下任务：\n\n1. 声明 `int x = 10; double y = 3.14;`，用 `decltype(x)` 声明变量 `a` 并初始化为 20，用 `decltype(y)` 声明变量 `b` 并初始化为 2.718。输出 `sizeof(a)` 和 `sizeof(b)`。\n2. 用 `decltype(x + y)` 声明变量 `c`（x+y 的类型是 double），输出 `sizeof(c)`。\n3. 用 `decltype((x))` 声明引用 `d`（注意双括号返回的是引用类型），绑定到 x，通过 d 修改 x 为 99，输出 x。\n4. 用 `decltype(auto)`（C++14）声明变量 `e = x;`，观察和 `auto` 的区别。输出 `e`。\n\n## 预期输出\n```\n4\n8\n8\n99\n99\n```",
+  "starter_code": "#include <iostream>\n\nint main() {\n    int x = 10;\n    double y = 3.14;\n\n    // 1. decltype 推导变量类型\n    decltype(x) a = 20;\n    decltype(y) b = 2.718;\n    // TODO: 输出 sizeof(a) 和 sizeof(b)\n\n    // 2. decltype 推导表达式类型\n    decltype(x + y) c = 1.0;\n    // TODO: 输出 sizeof(c)\n\n    // 3. decltype((var)) 推导为引用类型\n    decltype((x)) d = x;   // d 是 int&\n    // TODO: 通过 d 修改 x 为 99，输出 x\n\n    // 4. decltype(auto) (C++14)\n    decltype(auto) e = x;  // e 是 int（不是引用）\n    // TODO: 输出 e\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    int x = 10;\n    double y = 3.14;\n\n    // 1. decltype 推导变量类型\n    decltype(x) a = 20;\n    decltype(y) b = 2.718;\n    std::cout << sizeof(a) << std::endl;\n    std::cout << sizeof(b) << std::endl;\n\n    // 2. decltype 推导表达式类型\n    decltype(x + y) c = 1.0;\n    std::cout << sizeof(c) << std::endl;\n\n    // 3. decltype((var)) 推导为引用类型\n    decltype((x)) d = x;   // d 是 int&\n    d = 99;\n    std::cout << x << std::endl;\n\n    // 4. decltype(auto) (C++14)\n    decltype(auto) e = x;  // e 是 int（不是引用）\n    std::cout << e << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "decltype(变量名) 推导为变量的声明类型；decltype(表达式) 推导为表达式的值类型。",
+    "decltype((变量名)) 双括号形式总是推导为左值引用类型（T&），这是一个常见的陷阱。",
+    "decltype(auto) 是 C++14 引入的，结合了 auto 的便利和 decltype 的推导规则，保留引用和 cv 限定符。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "4\n8\n8\n99\n99\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "4\n8\n8\n99\n99\n"
+    }
+  ],
+  "expected_lines_range": [14, 30]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "basic-type-casting",
+  "title": "四种 C++ 类型转换操作符",
+  "topic": "基础语法",
+  "difficulty": "easy",
+  "tags": ["static_cast", "dynamic_cast", "const_cast", "reinterpret_cast", "cpp11"],
+  "manual_anchor": "basics#cast",
+  "description_md": "练习 C++ 的四种显式类型转换操作符：`static_cast`、`dynamic_cast`、`const_cast`、`reinterpret_cast`。\n\n请完成以下任务：\n\n1. **static_cast**: 将 `double pi = 3.14159` 转换为 `int`，输出转换后的整数部分。\n2. **const_cast**: 声明 `const int val = 10;`，用 `const_cast` 去掉 const 后修改值为 20（注意：仅用于练习，实际对真正的 const 变量去 const 修改是未定义行为）。在本题中，我们用 `const_cast<int&>(val)` 修改，输出修改后的 `val`。\n3. **reinterpret_cast**: 将一个 `int num = 65` 通过 `reinterpret_cast` 转换为 `char*` 并输出（观察 ASCII 码对应关系）。\n4. **static_cast 浮点转整数**: 将 `int a = 5, b = 2;` 用 `static_cast<double>(a) / b` 得到正确的浮点除法结果 2.5，输出。\n\n## 预期输出\n```\n3\n20\nA\n2.5\n```",
+  "starter_code": "#include <iostream>\n\nint main() {\n    // 1. static_cast: double -> int\n    double pi = 3.14159;\n    // TODO: 用 static_cast 转换 pi 为 int 并输出\n\n    // 2. const_cast: 去掉 const（仅练习用）\n    const int val = 10;\n    // TODO: 用 const_cast<int&>(val) 修改值为 20，输出 val\n\n    // 3. reinterpret_cast: int -> char*\n    int num = 65;\n    // TODO: 用 reinterpret_cast<char*>(&num) 转换并输出第一个字符\n\n    // 4. static_cast: 保证浮点除法\n    int a = 5, b = 2;\n    // TODO: 用 static_cast 将 a 转为 double 再做除法，输出结果\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nint main() {\n    // 1. static_cast: double -> int\n    double pi = 3.14159;\n    std::cout << static_cast<int>(pi) << std::endl;\n\n    // 2. const_cast: 去掉 const（仅练习用）\n    const int val = 10;\n    const_cast<int&>(val) = 20;\n    std::cout << val << std::endl;\n\n    // 3. reinterpret_cast: int -> char*\n    int num = 65;\n    std::cout << *reinterpret_cast<char*>(&num) << std::endl;\n\n    // 4. static_cast: 保证浮点除法\n    int a = 5, b = 2;\n    std::cout << static_cast<double>(a) / b << std::endl;\n\n    return 0;\n}\n",
+  "hints": [
+    "static_cast<T>(expr) 用于编译期类型转换，如 double->int 会截断小数部分。",
+    "const_cast<T>(expr) 可以去掉 const/volatile 限定符。注意：修改真正的 const 变量是未定义行为，仅作学习演示。",
+    "reinterpret_cast 是底层位模式重新解释，将 int(65) 的地址解释为 char*，小端序下第一个字节是 65 = 'A'。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "",
+      "stdout": "3\n20\nA\n2.5\n"
+    },
+    {
+      "stdin": "",
+      "stdout": "3\n20\nA\n2.5\n"
+    }
+  ],
+  "expected_lines_range": [12, 28]
+}

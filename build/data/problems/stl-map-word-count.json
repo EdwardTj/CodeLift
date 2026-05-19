@@ -1,0 +1,27 @@
+{
+  "id": "stl-map-word-count",
+  "title": "map练习 - 词频统计",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["map", "stl", "associative-container", "word-count"],
+  "manual_anchor": "stl#map",
+  "description_md": "使用 `std::map<std::string, int>` 实现一个简单的词频统计程序。\n\n读入一段英文文本（多行，以单独一行的 `END` 作为结束标记），统计其中每个单词出现的次数，最后按单词的字典序升序输出每个单词及其频次。\n\n单词定义：由英文字母（大小写）组成的连续字符。统计时**忽略大小写**（全部转为小写），即 \"Hello\" 和 \"hello\" 视为同一个单词。\n\n## 输入格式\n多行英文文本，最后一行为单独一个 `END` 表示结束。\n\n## 输出格式\n每行：单词 频次（空格分隔），按单词字典序升序排列。\n\n## 输入示例\n```\nHello world\nhello Cpp\nEND\n```\n\n## 预期输出\n```\ncpp 1\nhello 2\nworld 1\n```",
+  "starter_code": "#include <iostream>\n#include <map>\n#include <string>\n#include <cctype>\n\nint main() {\n    std::map<std::string, int> wordCount;\n    std::string word;\n\n    // TODO: 循环读入单词，直到读入 \"END\" 停止\n    while (std::cin >> word) {\n        if (word == \"END\") break;\n\n        // TODO: 将单词转为小写\n        std::string lower;\n        for (char c : word) {\n            // TODO: 使用 std::tolower 将 c 转为小写并追加到 lower\n            lower += c; // 占位，需改为小写转换\n        }\n\n        // TODO: 在 wordCount 中增加该单词的计数\n        // wordCount[lower]++;\n        wordCount[word]++; // 占位，需改为用小写key\n    }\n\n    // TODO: 遍历 map，输出每个单词和频次（已按字典序自动排序）\n    for (const auto& kv : wordCount) {\n        std::cout << kv.first << \" \" << kv.second << std::endl;\n    }\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <map>\n#include <string>\n#include <cctype>\n\nint main() {\n    std::map<std::string, int> wordCount;\n    std::string word;\n\n    while (std::cin >> word) {\n        if (word == \"END\") break;\n\n        std::string lower;\n        for (char c : word) {\n            if (std::isalpha(static_cast<unsigned char>(c))) {\n                lower += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));\n            }\n        }\n\n        if (!lower.empty()) {\n            wordCount[lower]++;\n        }\n    }\n\n    for (const auto& kv : wordCount) {\n        std::cout << kv.first << \" \" << kv.second << std::endl;\n    }\n\n    return 0;\n}\n",
+  "hints": [
+    "使用 while(std::cin >> word) 逐个读取单词，遇到 \"END\" 时 break 退出。",
+    "转小写遍历每个字符：if (std::isalpha(c)) lower += std::tolower(c)。只保留字母，滤除标点。",
+    "map 遍历用范围 for：for (const auto& kv : wordCount) { kv.first 是单词, kv.second 是频次 }，map 自动按 key 字典序排列。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "Hello world\nhello Cpp\nEND\n",
+      "stdout": "cpp 1\nhello 2\nworld 1\n"
+    },
+    {
+      "stdin": "a b a c b a\nEND\n",
+      "stdout": "a 3\nb 2\nc 1\n"
+    }
+  ],
+  "expected_lines_range": [15, 45]
+}

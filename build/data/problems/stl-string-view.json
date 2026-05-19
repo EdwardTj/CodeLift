@@ -1,0 +1,27 @@
+{
+  "id": "stl-string-view",
+  "title": "string_view - 零拷贝字符串处理",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["string_view", "stl", "c++17", "zero-copy"],
+  "manual_anchor": "stl#string-view",
+  "description_md": "练习 `std::string_view`（C++17）的零拷贝特性。编写一个函数 `splitAndPrint`，接受一个 `std::string_view`，按空格分割并逐行打印每个子串。\n\n要求：\n1. 函数签名：`void splitAndPrint(std::string_view sv)`\n2. 不创建任何 `std::string` 对象（即零拷贝分割）\n3. 使用 `std::string_view::find` 和 `std::string_view::substr` 实现\n\n在 `main` 中读入一行字符串（可能含空格），用 `std::getline` 读取，然后调用 `splitAndPrint`。\n\n## 输入格式\n一行包含空格的字符串。\n\n## 输出格式\n每个单词占一行。\n\n## 输入示例\n```\nhello world cpp learner\n```\n\n## 预期输出\n```\nhello\nworld\ncpp\nlearner\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n#include <string_view>\n\n// TODO: 实现 splitAndPrint 函数，使用 string_view 零拷贝分割\nvoid splitAndPrint(std::string_view sv) {\n    size_t start = 0;\n    while (start < sv.size()) {\n        // TODO: 跳过前导空格\n        // while (start < sv.size() && sv[start] == ' ') ++start;\n        if (start < sv.size() && sv[start] == ' ') {\n            ++start; // 占位，需改为 while 循环跳过连续空格\n            continue;\n        }\n        if (start >= sv.size()) break;\n\n        // TODO: 找到下一个空格的位置\n        size_t end = sv.find(' ', start);\n        if (end == std::string_view::npos) {\n            end = sv.size();\n        }\n\n        // TODO: 使用 sv.substr(start, end - start) 获取子串并输出\n        std::cout << sv.substr(start, end - start) << std::endl;\n\n        start = end;\n    }\n}\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n\n    splitAndPrint(line);\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nvoid splitAndPrint(std::string_view sv) {\n    size_t start = 0;\n    while (start < sv.size()) {\n        // 跳过前导空格\n        while (start < sv.size() && sv[start] == ' ') {\n            ++start;\n        }\n        if (start >= sv.size()) break;\n\n        // 找到下一个空格\n        size_t end = sv.find(' ', start);\n        if (end == std::string_view::npos) {\n            end = sv.size();\n        }\n\n        // 零拷贝输出子串\n        std::cout << sv.substr(start, end - start) << std::endl;\n\n        start = end;\n    }\n}\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n\n    splitAndPrint(line);\n    return 0;\n}\n",
+  "hints": [
+    "std::string_view 是对已有字符串的只读视图，substr 不拷贝数据，只返回一个窗口引用。",
+    "使用 sv.find(' ', start) 查找下一个空格；若返回 npos 说明已到末尾，将 end 设为 sv.size()。",
+    "用 sv.substr(start, end - start) 获取子串 string_view，直接输出即可，无需创建 std::string。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "hello world cpp learner\n",
+      "stdout": "hello\nworld\ncpp\nlearner\n"
+    },
+    {
+      "stdin": "  a  b   c \n",
+      "stdout": "a\nb\nc\n"
+    }
+  ],
+  "expected_lines_range": [15, 40]
+}

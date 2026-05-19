@@ -1,0 +1,27 @@
+{
+  "id": "func-default-params",
+  "title": "默认参数函数设计",
+  "topic": "函数",
+  "difficulty": "easy",
+  "tags": ["default-params", "function", "cpp11"],
+  "manual_anchor": "functions#default-params",
+  "description_md": "练习 C++ 函数的默认参数（Default Parameters），通过合理设计默认值简化函数调用。\n\n请实现一个 `greet` 函数：\n\n```cpp\nvoid greet(const std::string& name, const std::string& greeting = \"Hello\", const std::string& punctuation = \"!\");\n```\n\n该函数输出格式：`greeting, namepunctuation`（例如 `Hello, Alice!`）。\n\n在 `main` 中，从标准输入读入一个名字 `name`，然后用以下三种方式调用 `greet`：\n1. `greet(name);` — 使用两个默认参数\n2. `greet(name, \"Hi\");` — 只覆盖 greeting\n3. `greet(name, \"Hey\", \"?\");` — 覆盖所有参数\n\n## 输入示例\n```\nAlice\n```\n\n## 预期输出\n```\nHello, Alice!\nHi, Alice!\nHey, Alice?\n```",
+  "starter_code": "#include <iostream>\n#include <string>\n\n// TODO: 实现 greet 函数，带有两个默认参数\n// void greet(const std::string& name,\n//            const std::string& greeting = \"Hello\",\n//            const std::string& punctuation = \"!\")\n\nint main() {\n    std::string name;\n    std::cin >> name;\n\n    // 使用全部默认参数\n    greet(name);\n\n    // 只覆盖 greeting\n    greet(name, \"Hi\");\n\n    // 覆盖所有参数\n    greet(name, \"Hey\", \"?\");\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <string>\n\nvoid greet(const std::string& name,\n           const std::string& greeting = \"Hello\",\n           const std::string& punctuation = \"!\") {\n    std::cout << greeting << \", \" << name << punctuation << std::endl;\n}\n\nint main() {\n    std::string name;\n    std::cin >> name;\n\n    // 使用全部默认参数\n    greet(name);\n\n    // 只覆盖 greeting\n    greet(name, \"Hi\");\n\n    // 覆盖所有参数\n    greet(name, \"Hey\", \"?\");\n\n    return 0;\n}\n",
+  "hints": [
+    "默认参数必须在函数声明中从右向左连续指定，不能跳过前面的参数只为后面的参数提供默认值。",
+    "调用时可以省略有默认值的参数，省略的参数从右向左依次使用默认值。",
+    "默认参数值在声明时指定一次即可（通常在头文件的函数声明中），不要在定义处重复指定。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "Alice\n",
+      "stdout": "Hello, Alice!\nHi, Alice!\nHey, Alice?\n"
+    },
+    {
+      "stdin": "Bob\n",
+      "stdout": "Hello, Bob!\nHi, Bob!\nHey, Bob?\n"
+    }
+  ],
+  "expected_lines_range": [12, 28]
+}

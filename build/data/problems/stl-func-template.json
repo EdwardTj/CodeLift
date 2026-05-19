@@ -1,0 +1,27 @@
+{
+  "id": "stl-func-template",
+  "title": "函数模板 - 实现通用的max/min",
+  "topic": "模板与STL",
+  "difficulty": "medium",
+  "tags": ["template", "generic-programming", "function-template"],
+  "manual_anchor": "templates#func-template",
+  "description_md": "编写一个函数模板 `myMax` 和一个函数模板 `myMin`，分别返回两个同类型参数中的较大值和较小值。\n\n要求：\n1. `myMax(T a, T b)`：返回 a 和 b 中的较大值（若相等则返回 a）\n2. `myMin(T a, T b)`：返回 a 和 b 中的较小值（若相等则返回 a）\n3. 在 `main` 中分别用 `int` 和 `double` 类型测试这两个模板函数\n\n## 输入格式\n第一行：两个整数\n第二行：两个浮点数\n\n## 输出格式\n四行：整数max、整数min、浮点数max、浮点数min，每行一个值。\n\n## 输入示例\n```\n5 3\n2.5 7.8\n```\n\n## 预期输出\n```\n5\n3\n7.8\n2.5\n```",
+  "starter_code": "#include <iostream>\n\n// TODO: 编写函数模板 myMax，返回较大值\ntemplate<typename T>\nT myMax(T a, T b) {\n    // TODO: 补全实现\n    return a;\n}\n\n// TODO: 编写函数模板 myMin，返回较小值\ntemplate<typename T>\nT myMin(T a, T b) {\n    // TODO: 补全实现\n    return a;\n}\n\nint main() {\n    int i1, i2;\n    std::cin >> i1 >> i2;\n    double d1, d2;\n    std::cin >> d1 >> d2;\n\n    std::cout << myMax(i1, i2) << std::endl;\n    std::cout << myMin(i1, i2) << std::endl;\n    std::cout << myMax(d1, d2) << std::endl;\n    std::cout << myMin(d1, d2) << std::endl;\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\ntemplate<typename T>\nT myMax(T a, T b) {\n    return (a >= b) ? a : b;\n}\n\ntemplate<typename T>\nT myMin(T a, T b) {\n    return (a <= b) ? a : b;\n}\n\nint main() {\n    int i1, i2;\n    std::cin >> i1 >> i2;\n    double d1, d2;\n    std::cin >> d1 >> d2;\n\n    std::cout << myMax(i1, i2) << std::endl;\n    std::cout << myMin(i1, i2) << std::endl;\n    std::cout << myMax(d1, d2) << std::endl;\n    std::cout << myMin(d1, d2) << std::endl;\n    return 0;\n}\n",
+  "hints": [
+    "函数模板使用 template<typename T> 声明，T 是类型参数，可以接受任意类型。",
+    "myMax 中，用三元运算符 (a >= b) ? a : b 即可实现。如果相等返回 a。",
+    "myMin 与 myMax 对称，只需将 >= 改为 <= 即可。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "5 3\n2.5 7.8\n",
+      "stdout": "5\n3\n7.8\n2.5\n"
+    },
+    {
+      "stdin": "10 10\n3.14 3.14\n",
+      "stdout": "10\n10\n3.14\n3.14\n"
+    }
+  ],
+  "expected_lines_range": [15, 40]
+}

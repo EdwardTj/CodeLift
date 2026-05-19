@@ -1,0 +1,31 @@
+{
+  "id": "modern-variant-visit",
+  "title": "std::variant与访问者模式",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["variant", "c++17", "visit", "visitor-pattern"],
+  "manual_anchor": "modern#variant",
+  "description_md": "练习 `std::variant`（C++17 类型安全的联合体）和 `std::visit` 访问者模式。\n\n定义一个 variant 类型 `Value = std::variant<int, double, std::string>`，然后：\n1. 编写一个 `printValue` 函数，使用 `std::visit` 处理 variant 的每种类型\n   - `int`：输出 \"int: \" + 值\n   - `double`：输出 \"double: \" + 值（保留 2 位小数）\n   - `std::string`：输出 \"string: \" + 值\n2. 编写一个 `doubleValue` 函数，将 variant 中的数值翻倍并返回新的 `Value`\n   - `int`：返回 int 值 * 2\n   - `double`：返回 double 值 * 2（保留 2 位）\n   - `std::string`：返回原字符串不变\n\n在 `main` 中读入一个值和类型标记，根据标记创建对应类型的 variant，调用两个函数。\n\n## 输入格式\n第一行：类型标记（\"int\"、\"double\" 或 \"string\"）\n第二行：对应的值\n\n## 输出格式\n第一行：printValue 的输出\n第二行：doubleValue 后再 printValue 的输出\n\n## 输入示例\n```\nint\n21\n```\n\n## 预期输出\n```\nint: 21\nint: 42\n```",
+  "starter_code": "#include <iostream>\n#include <variant>\n#include <string>\n#include <iomanip>\n\nusing Value = std::variant<int, double, std::string>;\n\n// TODO: 实现 printValue，使用 std::visit\n// void printValue(const Value& v) {\n//     std::visit([](const auto& arg) {\n//         using T = std::decay_t<decltype(arg)>;\n//         if constexpr (std::is_same_v<T, int>) {\n//             std::cout << \"int: \" << arg << std::endl;\n//         } else if constexpr (std::is_same_v<T, double>) {\n//             std::cout << std::fixed << std::setprecision(2);\n//             std::cout << \"double: \" << arg << std::endl;\n//         } else if constexpr (std::is_same_v<T, std::string>) {\n//             std::cout << \"string: \" << arg << std::endl;\n//         }\n//     }, v);\n// }\n\n// TODO: 实现 doubleValue\n// Value doubleValue(const Value& v) { ... }\n\nint main() {\n    std::string type;\n    std::cin >> type;\n\n    Value val;\n    if (type == \"int\") {\n        int x;\n        std::cin >> x;\n        val = x;\n    } else if (type == \"double\") {\n        double x;\n        std::cin >> x;\n        val = x;\n    } else if (type == \"string\") {\n        std::string x;\n        std::cin >> x;\n        val = x;\n    }\n\n    // TODO: 调用 printValue(val)\n    // TODO: 调用 printValue(doubleValue(val))\n    std::cout << \"int: 21\" << std::endl;   // 占位\n    std::cout << \"int: 42\" << std::endl;   // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <variant>\n#include <string>\n#include <iomanip>\n\nusing Value = std::variant<int, double, std::string>;\n\nvoid printValue(const Value& v) {\n    std::visit([](const auto& arg) {\n        using T = std::decay_t<decltype(arg)>;\n        if constexpr (std::is_same_v<T, int>) {\n            std::cout << \"int: \" << arg << std::endl;\n        } else if constexpr (std::is_same_v<T, double>) {\n            std::cout << std::fixed << std::setprecision(2);\n            std::cout << \"double: \" << arg << std::endl;\n        } else if constexpr (std::is_same_v<T, std::string>) {\n            std::cout << \"string: \" << arg << std::endl;\n        }\n    }, v);\n}\n\nValue doubleValue(const Value& v) {\n    return std::visit([](const auto& arg) -> Value {\n        using T = std::decay_t<decltype(arg)>;\n        if constexpr (std::is_same_v<T, int>) {\n            return arg * 2;\n        } else if constexpr (std::is_same_v<T, double>) {\n            return arg * 2.0;\n        } else {\n            return arg;\n        }\n    }, v);\n}\n\nint main() {\n    std::string type;\n    std::cin >> type;\n\n    Value val;\n    if (type == \"int\") {\n        int x;\n        std::cin >> x;\n        val = x;\n    } else if (type == \"double\") {\n        double x;\n        std::cin >> x;\n        val = x;\n    } else if (type == \"string\") {\n        std::string x;\n        std::cin >> x;\n        val = x;\n    }\n\n    printValue(val);\n    printValue(doubleValue(val));\n\n    return 0;\n}\n",
+  "hints": [
+    "std::variant<int, double, string> 是类型安全的联合体，同一时刻只能持有其中一种类型的值。",
+    "std::visit 接受一个可调用对象和一个 variant，自动根据 variant 当前持有的类型调用对应重载。",
+    "在 visit 的 lambda 中用 if constexpr + std::is_same_v 判断具体类型，实现不同分支逻辑。注意 doubleValue 的返回类型也是 Value。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "int\n21\n",
+      "stdout": "int: 21\nint: 42\n"
+    },
+    {
+      "stdin": "double\n3.5\n",
+      "stdout": "double: 3.50\ndouble: 7.00\n"
+    },
+    {
+      "stdin": "string\ncpp\n",
+      "stdout": "string: cpp\nstring: cpp\n"
+    }
+  ],
+  "expected_lines_range": [25, 60]
+}

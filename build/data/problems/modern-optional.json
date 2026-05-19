@@ -1,0 +1,27 @@
+{
+  "id": "modern-optional",
+  "title": "std::optional - 可选值处理",
+  "topic": "现代C++",
+  "difficulty": "hard",
+  "tags": ["optional", "c++17", "maybe-value"],
+  "manual_anchor": "modern#optional",
+  "description_md": "练习 `std::optional<T>`（C++17），用于表示一个\"可能存在也可能不存在\"的值。\n\n编写一个函数 `safeDivide`，接受两个 `double` 参数，返回 `std::optional<double>`：\n- 若除数不为 0，返回 `dividend / divisor`\n- 若除数为 0，返回 `std::nullopt`（表示无效值）\n\n再编写一个函数 `findInVector`，在 `std::vector<int>` 中查找目标值，返回 `std::optional<size_t>`：\n- 若找到，返回该值的索引\n- 若未找到，返回 `std::nullopt`\n\n在 `main` 中测试这两个函数，使用 `has_value()` 或直接转换为 `bool` 判断，用 `.value()` 获取值。\n\n## 输入格式\n第一行：两个 double 值 a 和 b（用于安全除法 a/b）\n第二行：整数 N 和 M（数组大小和查找目标）\n第三行：N 个整数\n\n## 输出格式\n第一行：除法结果（保留 2 位小数）或 \"division by zero\"\n第二行：查找结果（索引）或 \"not found\"\n\n## 输入示例\n```\n10.0 3.0\n5 20\n10 20 30 40 50\n```\n\n## 预期输出\n```\n3.33\n1\n```",
+  "starter_code": "#include <iostream>\n#include <optional>\n#include <vector>\n#include <iomanip>\n\n// TODO: 实现 safeDivide，返回 std::optional<double>\n// std::optional<double> safeDivide(double dividend, double divisor) { ... }\n\n// TODO: 实现 findInVector，返回 std::optional<size_t>\n// std::optional<size_t> findInVector(const std::vector<int>& vec, int target) { ... }\n\nint main() {\n    double a, b;\n    std::cin >> a >> b;\n\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    std::cout << std::fixed << std::setprecision(2);\n\n    // TODO: 调用 safeDivide，用 if (result) 判断，输出结果或 \"division by zero\"\n    // auto divResult = safeDivide(a, b);\n    // if (divResult) {\n    //     std::cout << divResult.value() << std::endl;\n    // } else {\n    //     std::cout << \"division by zero\" << std::endl;\n    // }\n    if (b != 0.0) {\n        std::cout << a / b << std::endl;\n    } else {\n        std::cout << \"division by zero\" << std::endl;\n    }\n\n    // TODO: 调用 findInVector，输出结果\n    // auto findResult = findInVector(vec, m);\n    // if (findResult) {\n    //     std::cout << findResult.value() << std::endl;\n    // } else {\n    //     std::cout << \"not found\" << std::endl;\n    // }\n    std::cout << \"not found\" << std::endl; // 占位\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n#include <optional>\n#include <vector>\n#include <iomanip>\n\nstd::optional<double> safeDivide(double dividend, double divisor) {\n    if (divisor == 0.0) {\n        return std::nullopt;\n    }\n    return dividend / divisor;\n}\n\nstd::optional<size_t> findInVector(const std::vector<int>& vec, int target) {\n    for (size_t i = 0; i < vec.size(); ++i) {\n        if (vec[i] == target) {\n            return i;\n        }\n    }\n    return std::nullopt;\n}\n\nint main() {\n    double a, b;\n    std::cin >> a >> b;\n\n    int n, m;\n    std::cin >> n >> m;\n    std::vector<int> vec(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> vec[i];\n    }\n\n    std::cout << std::fixed << std::setprecision(2);\n\n    auto divResult = safeDivide(a, b);\n    if (divResult) {\n        std::cout << divResult.value() << std::endl;\n    } else {\n        std::cout << \"division by zero\" << std::endl;\n    }\n\n    auto findResult = findInVector(vec, m);\n    if (findResult) {\n        std::cout << findResult.value() << std::endl;\n    } else {\n        std::cout << \"not found\" << std::endl;\n    }\n\n    return 0;\n}\n",
+  "hints": [
+    "std::optional<T> 表示\"可能的值\"：有值时用 return value; 返回，无效时用 return std::nullopt;。",
+    "判断 optional 是否有值：if (opt) 或 opt.has_value()；获取值：opt.value() 或 *opt。",
+    "safeDivide 检查除数是否为 0.0；findInVector 遍历 vector，找到返回索引，未找到返回 nullopt。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "10.0 3.0\n5 20\n10 20 30 40 50\n",
+      "stdout": "3.33\n1\n"
+    },
+    {
+      "stdin": "10.0 0.0\n4 99\n1 2 3 4\n",
+      "stdout": "division by zero\nnot found\n"
+    }
+  ],
+  "expected_lines_range": [20, 55]
+}

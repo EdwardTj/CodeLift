@@ -1,0 +1,27 @@
+{
+  "id": "func-constexpr-func",
+  "title": "constexpr 函数 - 编译期计算",
+  "topic": "函数",
+  "difficulty": "easy",
+  "tags": ["constexpr", "compile-time", "cpp11", "cpp14"],
+  "manual_anchor": "functions#constexpr-func",
+  "description_md": "练习 `constexpr` 函数，让计算在编译期完成。\n\n请完成以下任务：\n\n1. 实现 `constexpr int square(int x)` 函数，返回 `x * x`。\n   - 在编译期计算 `constexpr int result1 = square(5);` 并输出。\n   - 在运行期从标准输入读入一个整数 `n`，调用 `square(n)` 并输出。\n\n2. 实现 `constexpr int factorial(int n)` 函数，返回 `n!`（递归或循环均可，C++14 允许 constexpr 中有循环和局部变量）。\n   - 在编译期计算 `constexpr int result2 = factorial(6);` 并输出（6! = 720）。\n\n3. 使用 `static_assert` 验证编译期计算结果：`static_assert(square(4) == 16, \"square(4) must be 16\");`\n\n## 输入示例\n```\n7\n```\n\n## 预期输出\n```\n25\n49\n720\n```",
+  "starter_code": "#include <iostream>\n\n// TODO: 实现 constexpr int square(int x)\n\n// TODO: 实现 constexpr int factorial(int n)\n\nint main() {\n    // 编译期计算\n    constexpr int result1 = square(5);\n    std::cout << result1 << std::endl;\n\n    // 运行期计算（从输入读取）\n    int n;\n    std::cin >> n;\n    // TODO: 调用 square(n) 并输出\n\n    // 编译期计算阶乘\n    // TODO: 定义 constexpr int result2 = factorial(6)，输出\n\n    // static_assert 验证编译期计算\n    static_assert(square(4) == 16, \"square(4) must be 16\");\n    static_assert(factorial(3) == 6, \"factorial(3) must be 6\");\n\n    return 0;\n}\n",
+  "reference_code": "#include <iostream>\n\nconstexpr int square(int x) {\n    return x * x;\n}\n\nconstexpr int factorial(int n) {\n    int result = 1;\n    for (int i = 1; i <= n; ++i) {\n        result *= i;\n    }\n    return result;\n}\n\nint main() {\n    // 编译期计算\n    constexpr int result1 = square(5);\n    std::cout << result1 << std::endl;\n\n    // 运行期计算（从输入读取）\n    int n;\n    std::cin >> n;\n    std::cout << square(n) << std::endl;\n\n    // 编译期计算阶乘\n    constexpr int result2 = factorial(6);\n    std::cout << result2 << std::endl;\n\n    // static_assert 验证编译期计算\n    static_assert(square(4) == 16, \"square(4) must be 16\");\n    static_assert(factorial(3) == 6, \"factorial(3) must be 6\");\n\n    return 0;\n}\n",
+  "hints": [
+    "constexpr 函数在参数为编译期常量时在编译期计算，参数为运行期变量时在运行期计算——同一个函数两种用途。",
+    "C++14 起 constexpr 函数中可以使用循环、局部变量、if 语句等，不再限制为单条 return 语句。",
+    "static_assert 在编译期检查表达式是否为 true，若为 false 则编译失败，是验证编译期计算的有力工具。"
+  ],
+  "test_cases": [
+    {
+      "stdin": "7\n",
+      "stdout": "25\n49\n720\n"
+    },
+    {
+      "stdin": "10\n",
+      "stdout": "25\n100\n720\n"
+    }
+  ],
+  "expected_lines_range": [15, 35]
+}
